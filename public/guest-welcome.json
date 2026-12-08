@@ -1,11 +1,11 @@
 {
   "enabled": true,
-  "names": ["Cindy", "Steve"],
-  "group": "family",
+  "names": [],
+  "group": "",
   "occasion": "stay",
   "theme": "cabana",
   "milestone": "",
-  "headline": "Welcome, Cindy & Steve Dondero and family",
-  "message": "Your family weekend at Sunset Club Ranch",
+  "headline": "Welcome to Sunset Club Ranch",
+  "message": "We’re excited to host you. Settle in—your desert escape starts here.",
   "signoff": "A warm welcome from Lulu & Scout"
 }

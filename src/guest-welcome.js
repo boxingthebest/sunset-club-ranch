@@ -1,6 +1,6 @@
 import './guest-welcome.css'
 
-const CONFIG_URL = '/guest-welcome.json'
+const CONFIG_URL = '/guest-welcome.json?v=20261207-generic'
 const CONFIG_TIMEOUT_MS = 2500
 const BURST_MS = 4200
 const PARTICLES_PER_SIDE = 40
