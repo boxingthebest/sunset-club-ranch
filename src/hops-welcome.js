@@ -17,14 +17,14 @@ export function hopsWelcome() {
         <div class="stw-speech-card">
           <p class="stw-eyebrow">Your welcome committee</p>
           <h2 id="hops-welcome-heading" class="stw-heading">Hops, Lulu &amp; Scout.</h2>
-          <p class="stw-tagline">A new desert jackrabbit at the bar.</p>
-          <p class="stw-message">Welcome to Sunset Club Ranch! I’m Hops, your jackrabbit bartender. Lulu the Roadrunner and Scout the Owl are here to help you feel at home.</p>
+          <p class="stw-tagline">Desert margaritas, served with a ranch welcome.</p>
+          <p class="stw-message">Welcome to Sunset Club Ranch! I’m Hops, your jackrabbit bartender. I pour and serve colorful desert margaritas while Lulu the Roadrunner and Scout the Owl sip and toast. Make yourself at home.</p>
           <div class="stw-controls" aria-label="Ranch crew welcome controls">
-            <button class="stw-replay" type="button" data-stw-replay aria-controls="hops-home-scene" aria-describedby="hops-welcome-status" disabled>Shake things up<span aria-hidden="true"> ↻</span></button>
+            <button class="stw-replay" type="button" data-stw-replay aria-controls="hops-home-scene" aria-describedby="hops-welcome-status" disabled>Serve up a welcome<span aria-hidden="true"> ↻</span></button>
             <button class="stw-pause" type="button" data-stw-pause aria-controls="hops-home-scene" aria-describedby="hops-welcome-status" hidden>Pause welcome</button>
           </div>
-          <p id="hops-welcome-status" class="stw-status" data-stw-status role="status" aria-live="polite" aria-atomic="true">Getting the illustrated ranch crew ready to say hello.</p>
-          <p class="stw-disclosure">An illustrated welcome from Hops, Lulu &amp; Scout.</p>
+          <p id="hops-welcome-status" class="stw-status" data-stw-status role="status" aria-live="polite" aria-atomic="true">Getting Hops’s silent margarita-serving welcome ready.</p>
+          <p class="stw-disclosure">A short, silent serving welcome from Hops, Lulu &amp; Scout.</p>
         </div>
       </div>
     </section>`

@@ -1,7 +1,7 @@
 import './guest-welcome.css'
 import { crewSceneMarkup, initCrewScene } from './crew-scene.js'
 
-const CONFIG_URL = '/guest-welcome.json?v=20261209-hops'
+const CONFIG_URL = '/guest-welcome.json?v=20261209-hops-serving'
 const CONFIG_TIMEOUT_MS = 2500
 const BURST_MS = 4200
 const PARTICLES_PER_SIDE = 40
@@ -112,7 +112,7 @@ function element(tag, className, text) {
 function createCabanaScene(region, replay, status) {
   const fallback = element('div', 'rk-guest-welcome__scene-fallback')
   fallback.hidden = true
-  fallback.append(element('p', 'rk-guest-welcome__fallback-copy', 'Hops the desert jackrabbit bartender, Lulu the Roadrunner, and Scout the Owl welcome you to the redesigned sunset bar.'))
+  fallback.append(element('p', 'rk-guest-welcome__fallback-copy', 'Hops the desert jackrabbit is your bartender, serving colorful desert drinks to Lulu the Roadrunner and Scout the Owl at the redesigned sunset bar.'))
   const fallbackMascots = element('div', 'rk-guest-welcome__fallback-mascots')
   const fallbackImages = THEME_MASCOTS.cabana.map((asset, index) => {
     const image = element('img', 'rk-guest-welcome__fallback-image')
@@ -169,7 +169,7 @@ function createCabanaScene(region, replay, status) {
     if (!scene) throw new Error('Welcome crew scene is unavailable')
     scene.classList.add('rk-guest-welcome__scene')
     scene.setAttribute('role', 'img')
-    scene.setAttribute('aria-label', 'Hops the desert jackrabbit bartender, Lulu the Roadrunner, and Scout the Owl welcome guests at the redesigned sunset bar.')
+    scene.setAttribute('aria-label', 'Hops the desert jackrabbit bartender pours and serves colorful desert margaritas to Lulu the Roadrunner and Scout the Owl, who sip and toast at the redesigned sunset bar.')
     scene.addEventListener('error', artworkFailed, true)
     pause.setAttribute('aria-controls', scene.id)
     replay.setAttribute('aria-controls', scene.id)
@@ -217,7 +217,7 @@ function createBanner(config) {
     element('p', 'rk-guest-welcome__signoff', config.signoff),
   )
 
-  const replay = element('button', 'rk-guest-welcome__replay', config.theme === 'cabana' ? 'Mix another welcome' : config.occasion === 'stay' ? 'Replay welcome' : 'Celebrate again')
+  const replay = element('button', 'rk-guest-welcome__replay', config.theme === 'cabana' ? 'Pour another round' : config.occasion === 'stay' ? 'Replay welcome' : 'Celebrate again')
   replay.type = 'button'
   const motionNote = element('span', 'rk-guest-welcome__sr-only', 'Celebration animation is off while reduced motion is enabled.')
   motionNote.id = 'rk-guest-welcome-motion-note'
