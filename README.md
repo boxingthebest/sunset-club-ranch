@@ -109,3 +109,11 @@ The full homepage inquiry form is replaced with explicit links to `/stay.html#in
 Same-viewport hydrated preview measurements: 6,612px at 1440×900 and 7,429px at 390×844, approximately 36% shorter than the live audit baseline of 10,367px and 11,643px. The homes now begin at roughly 964px desktop and 857px mobile instead of 3,605px and 3,991px. Responsive checks also covered 890px and 320px, persistent availability hit targets, photo lightboxes and gallery anchors, full Stay/event inquiry destinations, media controls/fallbacks, and native estate-viewer keyboard/zoom behavior. No booking, payment, or inquiry was submitted.
 
 The unchanged original full-resolution estate illustration is hosted at `https://files.manuscdn.com/user_upload_by_module/session_file/106775517/XGSKPHRbsbYiloVy.jpg` for reliable deferred viewer delivery. It was verified to decode and zoom on desktop and mobile; its illustrative/planned disclosures remain visible. The small original map preview is unchanged.
+
+## Hops and the redesigned sunset bar — December 9, 2026
+
+The earlier crew descriptions above are historical. The former horse character and its prior bar artwork are retired from the publicly served site. `src/hops-welcome.js` and the shared `src/crew-scene.js` replace that welcome on both the homepage and QR guest guide with Hops the desert jackrabbit, Lulu the Roadrunner and Scout the Owl at the newly designed curved terracotta-and-turquoise sunset bar.
+
+The optimized new WebP background and transparent Hops layer are separate from the existing Lulu/Scout artwork. A short CSS welcome performance supports replay/pause, once-in-view play, offscreen/background pause, reduced-motion and save-data settings, plus a text/illustration fallback. No retired movie or artwork is requested as a fallback, and the old public horse/bar assets are removed. This is an illustrated mascot scene, not actual property photography.
+
+The QR headline remains exactly “Welcome to Sunset Club Ranch”; no prior guest names are restored. Its configuration request is no-store and versioned for this release. Existing authentic ranch media, site routes, estate overview, Hostaway listing 603473, Anneta checkout, inquiry forms, contact ownership and current/planned amenity disclosures remain unchanged.

@@ -1,6 +1,7 @@
 import './guest-welcome.css'
+import { crewSceneMarkup, initCrewScene } from './crew-scene.js'
 
-const CONFIG_URL = '/guest-welcome.json?v=20261207-generic'
+const CONFIG_URL = '/guest-welcome.json?v=20261209-hops'
 const CONFIG_TIMEOUT_MS = 2500
 const BURST_MS = 4200
 const PARTICLES_PER_SIDE = 40
@@ -26,8 +27,9 @@ const MASCOTS = Object.freeze({
   stay: ['mascots/lulu-3d.webp', 'mascots/scout-3d.webp'],
 })
 
+// Keep the legacy theme key compatible with saved guest configurations.
 const THEME_MASCOTS = Object.freeze({
-  cabana: ['guest-guide/celebrations/lulu-cabana.webp', 'guest-guide/celebrations/scout-cabana.webp'],
+  cabana: ['mascots/lulu-3d.webp', 'mascots/scout-3d.webp'],
 })
 
 function compactText(value, limit) {
@@ -71,7 +73,7 @@ export function normalizeGuestWelcome(config) {
     milestone,
     headline: compactText(config.headline, 80) || headline,
     message: compactText(config.message, 140) || welcome,
-    signoff: compactText(config.signoff, 80) || 'A welcome from Lulu & Scout',
+    signoff: compactText(config.signoff, 80) || 'A welcome from Hops, Lulu & Scout',
   }
 }
 
@@ -106,301 +108,94 @@ function element(tag, className, text) {
   return node
 }
 
-/** The complete cabana scene owns its motion; never animate its enclosing still. */
-function createCabanaScene(region, replay, motionNote, motion, celebrate, clearBurst) {
-  const scene = element('div', 'rk-guest-welcome__scene')
-  scene.hidden = true
-  scene.setAttribute('role', 'img')
-  scene.setAttribute('aria-label', 'A watercolor ranch cabana: a horse bartender in the center mixes a cocktail, with Lulu on the left and Scout on the right.')
-  const poster = element('img', 'rk-guest-welcome__scene-poster')
-  poster.alt = ''
-  poster.width = 1600
-  poster.height = 900
-  poster.decoding = 'async'
-  poster.draggable = false
-  const video = element('video', 'rk-guest-welcome__video')
-  video.id = 'rk-guest-welcome-cabana-video'
-  video.width = 1600
-  video.height = 900
-  video.muted = true
-  video.defaultMuted = true
-  video.playsInline = true
-  video.preload = 'metadata'
-  video.loop = false
-  video.setAttribute('muted', '')
-  video.setAttribute('playsinline', '')
-  video.setAttribute('aria-hidden', 'true')
-  video.tabIndex = -1
-  video.poster = '/media/guest-guide/celebrations/cabana-bartender-poster.webp'
-  scene.append(poster, video)
-  region.prepend(scene)
+/** The shared crew scene owns readiness, animation, controls, and motion preferences. */
+function createCabanaScene(region, replay, status) {
+  const fallback = element('div', 'rk-guest-welcome__scene-fallback')
+  fallback.hidden = true
+  fallback.append(element('p', 'rk-guest-welcome__fallback-copy', 'Hops the desert jackrabbit bartender, Lulu the Roadrunner, and Scout the Owl welcome you to the redesigned sunset bar.'))
+  const fallbackMascots = element('div', 'rk-guest-welcome__fallback-mascots')
+  const fallbackImages = THEME_MASCOTS.cabana.map((asset, index) => {
+    const image = element('img', 'rk-guest-welcome__fallback-image')
+    image.alt = index === 0 ? 'Lulu the Roadrunner' : 'Scout the Owl'
+    image.width = 144
+    image.height = 156
+    image.decoding = 'async'
+    image.draggable = false
+    image.addEventListener('error', () => { image.hidden = true }, { once: true })
+    fallbackMascots.append(image)
+    return { image, asset }
+  })
+  fallback.append(fallbackMascots)
+  region.prepend(fallback)
 
   const controls = element('div', 'rk-guest-welcome__controls')
   const pause = element('button', 'rk-guest-welcome__pause', 'Pause animation')
   pause.type = 'button'
   pause.hidden = true
-  pause.setAttribute('aria-controls', video.id)
-  replay.setAttribute('aria-controls', video.id)
+  replay.disabled = true
+  status.textContent = 'The welcome animation is loading.'
+  replay.setAttribute('aria-describedby', status.id)
   replay.before(controls)
   controls.append(replay, pause)
 
-  const connection = typeof navigator !== 'undefined' ? navigator.connection : null
-  const listeners = []
-  let observer
+  let scene
+  let controller
   let started = false
   let disposed = false
-  let posterReady = false
-  let posterSettled = false
-  let videoReady = false
-  let videoFailed = false
-  let sourceSet = false
-  let available = false
-  let inView = false
-  let fallbackLoaded = false
-  let autoplayConsumed = Boolean(motion?.matches || connection?.saveData)
-  let wantsPlayback = false
-  let manuallyPaused = false
-  let hasStarted = false
-  let playRejected = false
-  let pendingBurst = false
-  let playPending = false
-  let requestId = 0
+  let failed = false
 
-  const blocked = () => Boolean(motion?.matches || connection?.saveData)
-  const canRun = () => !disposed && region.isConnected && !blocked() && inView && !document.hidden
-
-  function listen(target, type, callback, options) {
-    if (!target?.addEventListener) return
-    target.addEventListener(type, callback, options)
-    listeners.push(() => target.removeEventListener(type, callback, options))
+  function showFallback() {
+    if (disposed || failed) return
+    failed = true
+    controller?.dispose()
+    if (scene) scene.hidden = true
+    region.classList.remove('has-crew-scene')
+    fallback.hidden = false
+    fallbackImages.forEach(({ image, asset }) => { image.src = `/media/${asset}` })
+    replay.disabled = true
+    pause.hidden = true
+    status.textContent = 'Hops, Lulu, and Scout welcome you. The crew illustration could not load.'
+    replay.setAttribute('aria-describedby', status.id)
   }
 
-  function updateControls() {
-    replay.disabled = blocked() || !posterSettled || (!sourceSet && !videoFailed) || (videoFailed && available)
-    motionNote.textContent = motion?.matches
-      ? 'Welcome animation is off while reduced motion is enabled.'
-      : connection?.saveData
-        ? 'Welcome animation is off to respect your data-saving setting.'
-        : videoFailed && available
-          ? 'The welcome illustration is available; its animation could not load.'
-          : 'The welcome animation is loading.'
-    if (replay.disabled) replay.setAttribute('aria-describedby', motionNote.id)
-    else replay.removeAttribute('aria-describedby')
-    pause.hidden = blocked() || videoFailed || (!hasStarted && !playRejected) || video.ended
-    pause.textContent = playRejected ? 'Play animation' : wantsPlayback && !manuallyPaused ? 'Pause animation' : 'Resume animation'
+  function artworkFailed(event) {
+    if (event.target?.tagName === 'IMG') showFallback()
   }
 
-  function updateScene() {
-    available = posterReady || (videoReady && !videoFailed && !blocked())
-    scene.hidden = !available
-    poster.hidden = !posterReady
-    region.classList.toggle('has-cabana-scene', available)
-    // A decoded video frame is also a safe fallback if the poster is unavailable.
-    scene.classList.toggle('has-video-frame', !videoFailed && !blocked() && videoReady && (!posterReady || hasStarted))
-    updateControls()
+  try {
+    const template = document.createElement('template')
+    template.innerHTML = crewSceneMarkup({ id: 'hops-guest-scene', loading: 'eager' })
+    scene = template.content.querySelector('.rc-scene[data-crew-scene]')
+    if (!scene) throw new Error('Welcome crew scene is unavailable')
+    scene.classList.add('rk-guest-welcome__scene')
+    scene.setAttribute('role', 'img')
+    scene.setAttribute('aria-label', 'Hops the desert jackrabbit bartender, Lulu the Roadrunner, and Scout the Owl welcome guests at the redesigned sunset bar.')
+    scene.addEventListener('error', artworkFailed, true)
+    pause.setAttribute('aria-controls', scene.id)
+    replay.setAttribute('aria-controls', scene.id)
+    region.prepend(scene)
+    region.classList.add('has-crew-scene')
+  } catch {
+    showFallback()
   }
-
-  function measureVisibility() {
-    const target = available ? scene : region
-    const box = target.getBoundingClientRect()
-    const height = window.innerHeight || document.documentElement.clientHeight
-    const width = window.innerWidth || document.documentElement.clientWidth
-    const visibleHeight = Math.max(0, Math.min(box.bottom, height) - Math.max(box.top, 0))
-    inView = box.width > 0 && box.height > 0 && box.right > 0 && box.left < width && visibleHeight >= Math.min(box.height * .15, 48)
-  }
-
-  function pauseVideo() {
-    requestId += 1
-    playPending = false
-    video.pause()
-    clearBurst()
-    updateControls()
-  }
-
-  function playVideo(restart = false, burst = false) {
-    if (!canRun() || !sourceSet || videoFailed) return false
-    if (restart) {
-      pauseVideo()
-      try { video.currentTime = 0 } catch { /* Metadata may still be loading. */ }
-    }
-    wantsPlayback = true
-    manuallyPaused = false
-    hasStarted = true
-    playRejected = false
-    pendingBurst = pendingBurst || burst
-    updateControls()
-    if (playPending || (!video.paused && !restart)) return true
-    playPending = true
-    const currentRequest = ++requestId
-    const failed = () => {
-      if (disposed || currentRequest !== requestId) return
-      playPending = false
-      if (!canRun() || manuallyPaused || !wantsPlayback) return
-      // Autoplay denial is not a broken asset: retain an explicit Play control.
-      wantsPlayback = false
-      pendingBurst = false
-      playRejected = true
-      updateControls()
-    }
-    try {
-      const result = video.play()
-      if (result?.then) {
-        result.then(() => {
-          if (disposed || currentRequest !== requestId) return
-          playPending = false
-          if (!canRun() || manuallyPaused || !wantsPlayback) pauseVideo()
-        }).catch(failed)
-      } else {
-        playPending = false
-      }
-    } catch {
-      failed()
-    }
-    return true
-  }
-
-  function reconcile() {
-    if (!started || disposed) return
-    updateScene()
-    measureVisibility()
-    if (!canRun()) {
-      pauseVideo()
-      return
-    }
-    // Visibility resumes only an active performance, never a manual pause or an ended clip.
-    if (wantsPlayback && !manuallyPaused && !video.ended) {
-      if (video.paused) playVideo()
-      return
-    }
-    if (autoplayConsumed || !posterSettled) return
-    if (videoFailed) {
-      if (!available && fallbackLoaded) {
-        autoplayConsumed = true
-        celebrate()
-      }
-    } else if (sourceSet) {
-      autoplayConsumed = true
-      playVideo(false, true)
-    }
-  }
-
-  function syncPreferences() {
-    if (blocked()) {
-      autoplayConsumed = true
-      wantsPlayback = false
-      manuallyPaused = true
-      hasStarted = false
-      playRejected = false
-      pendingBurst = false
-      pauseVideo()
-      // Do not fetch the MP4 for reduced-motion or save-data guests.
-      if (sourceSet) {
-        sourceSet = false
-        videoReady = false
-        video.removeAttribute('src')
-        video.load()
-      }
-    } else if (started && !sourceSet && !videoFailed) {
-      sourceSet = true
-      video.src = '/media/guest-guide/celebrations/cabana-bartender.mp4'
-      video.load()
-    }
-    reconcile()
-  }
-
-  listen(poster, 'load', () => {
-    posterReady = true
-    posterSettled = true
-    reconcile()
-  })
-  listen(poster, 'error', () => {
-    posterReady = false
-    posterSettled = true
-    poster.hidden = true
-    reconcile()
-  })
-  const ready = () => {
-    if (!sourceSet || videoFailed) return
-    videoReady = true
-    reconcile()
-  }
-  listen(video, 'loadeddata', ready)
-  listen(video, 'canplay', ready)
-  listen(video, 'playing', () => {
-    playPending = false
-    if (!canRun() || manuallyPaused || !wantsPlayback) {
-      pauseVideo()
-      return
-    }
-    videoReady = true
-    updateScene()
-    if (pendingBurst) {
-      pendingBurst = false
-      celebrate()
-    }
-  })
-  listen(video, 'ended', () => {
-    wantsPlayback = false
-    pendingBurst = false
-    manuallyPaused = false
-    updateControls()
-  })
-  listen(video, 'error', () => {
-    if (!sourceSet) return
-    videoFailed = true
-    videoReady = false
-    wantsPlayback = false
-    pendingBurst = false
-    pauseVideo()
-    reconcile()
-  })
-  listen(pause, 'click', () => {
-    autoplayConsumed = true
-    if (wantsPlayback && !manuallyPaused) {
-      manuallyPaused = true
-      wantsPlayback = false
-      pendingBurst = false
-      pauseVideo()
-    } else {
-      measureVisibility()
-      playVideo()
-    }
-  })
-  listen(document, 'visibilitychange', reconcile)
-  listen(window, 'scroll', reconcile, { passive: true })
-  listen(window, 'resize', reconcile, { passive: true })
-  listen(connection, 'change', syncPreferences)
 
   return {
-    scene,
-    get available() { return available },
-    fallbackLoaded: () => { fallbackLoaded = true; reconcile() },
-    syncPreferences,
-    replay: () => {
-      if (replay.disabled) return
-      autoplayConsumed = true
-      measureVisibility()
-      if (videoFailed && !available) celebrate()
-      else playVideo(true, true)
-    },
     start: () => {
+      if (started || disposed || failed) return
       started = true
-      if (typeof window.IntersectionObserver === 'function') {
-        observer = new window.IntersectionObserver(reconcile, { threshold: [0, .15] })
-        observer.observe(region)
-        observer.observe(scene)
+      try {
+        controller = initCrewScene({ scene, replay, pause, status, autoplay: true })
+        // A cached asset can already have failed before its error listener was attached.
+        if ([...scene.querySelectorAll('img')].some(image => image.complete && !image.naturalWidth)) showFallback()
+      } catch {
+        showFallback()
       }
-      poster.src = '/media/guest-guide/celebrations/cabana-bartender-poster.webp'
-      syncPreferences()
     },
     dispose: () => {
+      if (disposed) return
       disposed = true
-      wantsPlayback = false
-      pauseVideo()
-      observer?.disconnect()
-      listeners.forEach(remove => remove())
-      video.removeAttribute('src')
-      video.load()
+      scene?.removeEventListener('error', artworkFailed, true)
+      if (!failed) controller?.dispose()
     },
   }
 }
@@ -412,19 +207,6 @@ function createBanner(config) {
   region.dataset.theme = config.theme
   region.setAttribute('role', 'region')
   region.setAttribute('aria-labelledby', 'rk-guest-welcome-heading')
-
-  if (config.theme === 'cabana') {
-    const artwork = element('img', 'rk-guest-welcome__artwork')
-    artwork.alt = ''
-    artwork.setAttribute('aria-hidden', 'true')
-    artwork.width = 210
-    artwork.height = 140
-    artwork.decoding = 'async'
-    artwork.draggable = false
-    artwork.addEventListener('error', () => { artwork.hidden = true }, { once: true })
-    artwork.src = '/media/guest-guide/celebrations/cabana-watercolor-scene.webp'
-    region.append(artwork)
-  }
 
   const copy = element('div', 'rk-guest-welcome__copy')
   const heading = element('h2', 'rk-guest-welcome__heading', config.headline)
@@ -440,6 +222,12 @@ function createBanner(config) {
   const motionNote = element('span', 'rk-guest-welcome__sr-only', 'Celebration animation is off while reduced motion is enabled.')
   motionNote.id = 'rk-guest-welcome-motion-note'
 
+  if (config.theme === 'cabana') {
+    region.append(copy, replay, motionNote)
+    const cabana = createCabanaScene(region, replay, motionNote)
+    return { region, startImages: cabana.start, dispose: cabana.dispose }
+  }
+
   const motion = typeof window.matchMedia === 'function'
     ? window.matchMedia('(prefers-reduced-motion: reduce)')
     : null
@@ -447,12 +235,9 @@ function createBanner(config) {
   let cleanupTimer
   let movementTimer
   let stopObserving = () => {}
-  let cabana
   const lanes = []
   const images = []
-  const particleColors = config.theme === 'cabana'
-    ? ['#b18c48', '#2f5946', '#fff5db']
-    : ['#e4b85d', '#f29b8d', '#fffaf2']
+  const particleColors = ['#e4b85d', '#f29b8d', '#fffaf2']
 
   function clearBurst() {
     clearTimeout(cleanupTimer)
@@ -472,11 +257,8 @@ function createBanner(config) {
       const fragment = document.createDocumentFragment()
       const bannerBox = region.getBoundingClientRect()
       const mascotBox = images[side].image.getBoundingClientRect()
-      const sceneBox = cabana?.available ? cabana.scene.getBoundingClientRect() : null
-      const originBox = sceneBox || mascotBox
-      const originX = sceneBox ? (side === 0 ? .22 : .78) : (side === 0 ? .75 : .25)
-      lane.style.setProperty('--gw-origin-x', `${originBox.left - bannerBox.left + originBox.width * originX}px`)
-      lane.style.setProperty('--gw-origin-y', `${originBox.top - bannerBox.top + originBox.height * (sceneBox ? .58 : .34)}px`)
+      lane.style.setProperty('--gw-origin-x', `${mascotBox.left - bannerBox.left + mascotBox.width * (side === 0 ? .75 : .25)}px`)
+      lane.style.setProperty('--gw-origin-y', `${mascotBox.top - bannerBox.top + mascotBox.height * .34}px`)
       const ring = element('span', 'rk-guest-welcome__burst-ring')
       fragment.append(ring)
       for (let index = 0; index < PARTICLES_PER_SIDE; index += 1) {
@@ -498,12 +280,11 @@ function createBanner(config) {
     }
     // Two close launch waves bloom immediately, then fall away before cleanup.
     cleanupTimer = setTimeout(() => lanes.forEach(lane => lane.replaceChildren()), BURST_MS)
-    movementTimer = setTimeout(() => region.classList.remove('is-celebrating'), config.theme === 'cabana' ? BURST_MS : 5600)
+    movementTimer = setTimeout(() => region.classList.remove('is-celebrating'), 5600)
     return true
   }
 
   function loaded() {
-    if (cabana) { cabana.fallbackLoaded(); return }
     if (autoplayConsumed) return
     autoplayConsumed = true
     celebrate()
@@ -536,7 +317,7 @@ function createBanner(config) {
     return wrapper
   }
 
-  const [luluAsset, scoutAsset] = THEME_MASCOTS[config.theme] || MASCOTS[config.occasion]
+  const [luluAsset, scoutAsset] = MASCOTS[config.occasion]
   region.append(
     mascot('left', 'Lulu the Roadrunner', `/media/${luluAsset}`, '/media/mascots/lulu-3d.webp'),
     copy,
@@ -545,12 +326,7 @@ function createBanner(config) {
     motionNote,
   )
 
-  if (config.theme === 'cabana') {
-    cabana = createCabanaScene(region, replay, motionNote, motion, celebrate, clearBurst)
-  }
-
   function syncMotionPreference() {
-    if (cabana) { cabana.syncPreferences(); return }
     const reduced = Boolean(motion?.matches)
     replay.disabled = reduced
     if (reduced) {
@@ -562,7 +338,6 @@ function createBanner(config) {
     }
   }
   replay.addEventListener('click', () => {
-    if (cabana) { cabana.replay(); return }
     autoplayConsumed = true // A replay before image loading also counts as the initial burst.
     celebrate()
   })
@@ -577,11 +352,8 @@ function createBanner(config) {
 
   return {
     region,
-    startImages: () => {
-      images.forEach(({ image, preferred }) => { image.src = preferred })
-      cabana?.start()
-    },
-    dispose: () => { clearBurst(); stopObserving(); cabana?.dispose() },
+    startImages: () => { images.forEach(({ image, preferred }) => { image.src = preferred }) },
+    dispose: () => { clearBurst(); stopObserving() },
   }
 }
 
@@ -601,14 +373,15 @@ export async function mountGuestWelcome() {
   const mount = (async () => {
     const config = await loadConfig()
     if (!config || !host.isConnected) return null
-    const banner = createBanner(config)
+    let banner
     try {
+      banner = createBanner(config)
       host.prepend(banner.region)
       banner.startImages()
       return banner.region
     } catch {
-      banner.dispose()
-      banner.region.remove()
+      banner?.dispose()
+      banner?.region.remove()
       return null
     }
   })()

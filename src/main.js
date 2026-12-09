@@ -1,6 +1,6 @@
 import './style.css'
 import { estateOverview, initEstateOverview } from './estate-overview.js'
-import { stirrupWelcome, initStirrupWelcome } from './stirrup-welcome.js'
+import { hopsWelcome, initHopsWelcome } from './hops-welcome.js'
 import { bookingSection, initBookingCalendar, GUEST_CONTACT } from './booking.js'
 import { creatorHome } from './home-refresh.js'
 import { initBrandRefresh } from './brand-refresh.js'
@@ -223,7 +223,7 @@ function inquirySection(intent = 'Private stay') {
 }
 
 function homePage() {
-  return creatorHome({ picture, estateOverview, stirrupWelcome })
+  return creatorHome({ picture, estateOverview, hopsWelcome })
 }
 
 function stayPage() {
@@ -553,7 +553,7 @@ const app = document.querySelector('#app')
 app.innerHTML = `${header()}${(renderers[page] || homePage)()}${footer()}${mascotLayer(page)}<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Estate photograph" aria-hidden="true"><button type="button" aria-label="Close image">Close</button><img src="" alt="" /></div>`
 initEstateOverview()
 initBookingCalendar()
-if (page === 'home') initStirrupWelcome()
+if (page === 'home') initHopsWelcome()
 initBrandRefresh()
 
 if (window.location.hash) {

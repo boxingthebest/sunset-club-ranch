@@ -1,7 +1,7 @@
 const gallery = '/media/airbnb-gallery'
 const arrow = '<span aria-hidden="true">↗</span>'
 
-export function creatorHome({ picture, estateOverview, stirrupWelcome }) {
+export function creatorHome({ picture, estateOverview, hopsWelcome }) {
   return `
   <main id="main" class="creator-home creator-home--focused">
     <section class="club-hero" aria-labelledby="club-title">
@@ -18,7 +18,7 @@ export function creatorHome({ picture, estateOverview, stirrupWelcome }) {
           <div class="club-hero__actions"><a class="button button--sunset" href="/book-direct.html#availability">Check availability ${arrow}</a><a class="club-inline-link" href="#story">Explore the estate ${arrow}</a></div>
           <a class="club-scroll" href="#story"><span aria-hidden="true">↓</span> See your home for the weekend</a>
         </div>
-        <div class="club-hero__crew" id="ranch-crew">${stirrupWelcome().replace('Howdy, I’m Stirrup.', 'Stirrup, Lulu &amp; Scout.').replace('Meet the ranch crew', 'Your welcome committee')}</div>
+        <div class="club-hero__crew" id="ranch-crew">${hopsWelcome()}</div>
       </div>
       <div class="club-hero__foot club-container">
         <button class="club-film-control" data-hero-film-control type="button" aria-pressed="false">Play ranch film</button>

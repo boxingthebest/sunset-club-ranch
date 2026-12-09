@@ -1,0 +1,45 @@
+.rc-scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: inherit;
+  background: #f4d9bb;
+  contain: layout paint;
+}
+.rc-scene img { display: block; max-width: none; pointer-events: none; }
+.rc-scene img[hidden] { display: none; }
+.rc-backdrop, .rc-bar-front { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.rc-backdrop { z-index: 1; }
+.rc-bar-front { z-index: 4; clip-path: inset(59% 0 0); }
+.rc-character { position: absolute; z-index: 2; object-fit: contain; object-position: center bottom; transform-origin: 50% 85%; }
+.rc-character--hops { left: 34%; top: 3%; width: 33%; height: 79%; }
+.rc-character--lulu { left: 14%; top: 23%; width: 22%; height: 44%; }
+.rc-character--scout { right: 12%; top: 25%; width: 23%; height: 42%; }
+.rc-fallback { position: absolute; z-index: 0; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 18px; color: #71382c; background: linear-gradient(140deg, #fbf1df, #eed2b9); text-align: center; }
+.rc-fallback span { font: 500 clamp(20px, 3vw, 32px)/1.3 var(--display, Georgia, serif); }
+.rc-fallback small { font: 500 12px/1.5 var(--body, Arial, sans-serif); }
+.rc-scene.is-failed .rc-backdrop, .rc-scene.is-failed .rc-bar-front, .rc-scene.is-failed .rc-character--hops { display: none; }
+.rc-scene.is-failed .rc-character--lulu { left: 6%; top: 50%; height: 43%; }
+.rc-scene.is-failed .rc-character--scout { right: 6%; top: 50%; height: 43%; }
+.rc-sparkles { position: absolute; z-index: 5; inset: 0; pointer-events: none; overflow: hidden; }
+.rc-sparkles i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #ffedb6; box-shadow: 0 0 9px #fff0b8; opacity: 0; }
+.rc-sparkles i:nth-child(1) { left: 18%; top: 41%; }
+.rc-sparkles i:nth-child(2) { left: 31%; top: 29%; animation-delay: .2s !important; }
+.rc-sparkles i:nth-child(3) { left: 46%; top: 15%; animation-delay: .4s !important; }
+.rc-sparkles i:nth-child(4) { right: 32%; top: 34%; animation-delay: .6s !important; }
+.rc-sparkles i:nth-child(5) { right: 20%; top: 43%; animation-delay: .8s !important; }
+.rc-sparkles i:nth-child(6) { right: 12%; top: 28%; animation-delay: 1s !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .rc-scene.is-playing .rc-character--hops { animation: rc-hops-shake 600ms ease-in-out 8; }
+  .rc-scene.is-playing .rc-character--lulu { animation: rc-lulu-cheer 1200ms ease-in-out 4; }
+  .rc-scene.is-playing .rc-character--scout { animation: rc-scout-cheer 1200ms ease-in-out 4; }
+  .rc-scene.is-playing .rc-sparkles i { animation: rc-cheers-sparkle 1200ms ease-out 3; }
+  .rc-scene.is-paused .rc-character, .rc-scene.is-paused .rc-sparkles i { animation-play-state: paused !important; }
+}
+@keyframes rc-hops-shake { 0%, 100% { transform: translate(0, 0) rotate(0); } 25% { transform: translate(-1px, -2px) rotate(-1.2deg); } 75% { transform: translate(1px, -1px) rotate(1.2deg); } }
+@keyframes rc-lulu-cheer { 0%, 100% { transform: translateY(0) rotate(0); } 40% { transform: translateY(-5px) rotate(-2deg); } 70% { transform: translateY(-2px) rotate(1deg); } }
+@keyframes rc-scout-cheer { 0%, 100% { transform: translateY(0) rotate(0); } 40% { transform: translateY(-4px) rotate(2deg); } 70% { transform: translateY(-2px) rotate(-1deg); } }
+@keyframes rc-cheers-sparkle { 0%, 100% { opacity: 0; transform: translateY(8px) scale(.3); } 30% { opacity: .85; transform: translateY(-2px) scale(1); } 70% { opacity: .3; transform: translateY(-12px) scale(.6); } }
+@media (prefers-reduced-motion: reduce) { .rc-character { animation: none !important; transform: none !important; } .rc-sparkles { display: none; } }
