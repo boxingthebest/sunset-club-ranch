@@ -2,8 +2,8 @@ import './guest-guide.css'
 import { mountGuestWelcome } from './guest-welcome.js'
 import { estateOverview, initEstateOverview } from './estate-overview.js'
 
-const WIFI_NETWORK = 'Los Palos Ranch'
-const WIFI_PASSWORD = 'Funinsun1!'
+const WIFI_NETWORK = 'LosPolosRanch'
+const WIFI_PASSWORD = 'Funinsun1'
 const MICHELE_PHONE_DISPLAY = '(760) 567-7051'
 const MICHELE_PHONE_HREF = '+17605677051'
 const ANNA_PHONE_DISPLAY = '(760) 902-2587'
@@ -44,7 +44,7 @@ app.innerHTML = `
     <section class="rk-arrival-hero" id="top">
       <img class="rk-arrival-hero__image" src="/media/guest-guide/current-listing/01-pool-media-wall-hero.jpg" alt="Sunset Club Ranch pool deck with coral parasols" />
       <div class="rk-arrival-hero__veil"></div>
-      <div class="rk-arrival-hero__content"><p class="rk-eyebrow rk-eyebrow--light">Welcome to Sunset Club Ranch</p><h1>Get settled.<br /><em>We’ve got you.</em></h1><p class="rk-arrival-hero__lede">First things first: get connected and know exactly who to reach if you need anything.</p><div class="rk-arrival-essential"><article id="wifi"><span class="rk-arrival-essential__label">Guest Wi‑Fi</span><div><small>Network</small><strong>${WIFI_NETWORK}</strong>${copyButton('Copy network', WIFI_NETWORK, 'network')}</div><div><small>Password</small><strong>${WIFI_PASSWORD}</strong>${copyButton('Copy password', WIFI_PASSWORD, 'password')}</div><img src="/media/guest-guide/sunset-club-ranch-wifi-direct-join-qr.png" alt="QR code to join the Los Palos Ranch Wi-Fi network" /></article><div class="rk-arrival-contact"><a href="tel:${MICHELE_PHONE_HREF}"><small>Questions, amenities or gate help</small><strong>Michele · ${MICHELE_PHONE_DISPLAY}</strong></a><a href="tel:${ANNA_PHONE_HREF}"><small>Questions, amenities or gate help</small><strong>Anna · ${ANNA_PHONE_DISPLAY}</strong></a></div><a class="rk-arrival-emergency" href="tel:911"><span>Fire, medical emergency or immediate danger</span><strong>Call 911 first</strong><b aria-hidden="true">→</b></a></div><p class="rk-arrival-access">Need help getting on or off the property? Call or text Michele or Anna before trying any gate or access control.</p><a class="rk-arrival-explore" href="#plan"><span>Once you’re settled</span>Plan the good stuff <b aria-hidden="true">↓</b></a></div>
+      <div class="rk-arrival-hero__content"><p class="rk-eyebrow rk-eyebrow--light">Welcome to Sunset Club Ranch</p><h1>Get settled.<br /><em>We’ve got you.</em></h1><p class="rk-arrival-hero__lede">First things first: get connected and know exactly who to reach if you need anything.</p><div class="rk-arrival-essential"><article id="wifi"><span class="rk-arrival-essential__label">Guest Wi‑Fi</span><div><small>Network</small><strong>${WIFI_NETWORK}</strong>${copyButton('Copy network', WIFI_NETWORK, 'network')}</div><div><small>Password</small><strong>${WIFI_PASSWORD}</strong>${copyButton('Copy password', WIFI_PASSWORD, 'password')}</div><img src="/media/guest-guide/sunset-club-ranch-wifi-direct-join-20261211.png" alt="QR code to join the LosPolosRanch Wi-Fi network" /></article><div class="rk-arrival-contact"><a href="tel:${MICHELE_PHONE_HREF}"><small>Questions, amenities or gate help</small><strong>Michele · ${MICHELE_PHONE_DISPLAY}</strong></a><a href="tel:${ANNA_PHONE_HREF}"><small>Questions, amenities or gate help</small><strong>Anna · ${ANNA_PHONE_DISPLAY}</strong></a></div><a class="rk-arrival-emergency" href="tel:911"><span>Fire, medical emergency or immediate danger</span><strong>Call 911 first</strong><b aria-hidden="true">→</b></a></div><p class="rk-arrival-access">Need help getting on or off the property? Call or text Michele or Anna before trying any gate or access control.</p><a class="rk-arrival-explore" href="#plan"><span>Once you’re settled</span>Plan the good stuff <b aria-hidden="true">↓</b></a></div>
       <img class="rk-arrival-hero__lulu" src="/media/mascots/lulu-3d.webp" alt="Lulu the Roadrunner" />
     </section>
 
