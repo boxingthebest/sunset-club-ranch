@@ -6,14 +6,14 @@ const experiences = {
     alt: 'The Sunset Club Ranch pool with fringe umbrellas and cabana shade', caption: 'Pool & spa · part of your stay',
     kicker: 'Out-of-office energy', title: 'Pool days.<br /><em>No agenda.</em>',
     copy: 'Coral parasols, cabana shade, a heated pool and spa, and a 158-inch outdoor screen. Stay out a little longer.',
-    link: '/stay.html#current-upgrades', linkText: 'Explore the pool & amenities',
+    link: '/stay.html#outdoor-amenities', linkText: 'Explore the pool & amenities',
   },
   play: {
     number: '02', label: 'Play time', image: '/media/december-2026/30-courts-day.webp',
     alt: 'Pickleball and basketball court at Sunset Club Ranch', caption: 'Courts, soccer & lawn games · available now',
     kicker: 'A little friendly competition', title: 'Game on.<br /><em>Phones down.</em>',
     copy: 'Pickleball, sand volleyball, basketball, a soccer field, giant chess, bocce, the putting green and ping pong. Pick your teams—or just cheer from the shade.',
-    link: '/stay.html#current-upgrades', linkText: 'Find your favorite way to play',
+    link: '/stay.html#outdoor-amenities', linkText: 'Find your favorite way to play',
   },
   slow: {
     number: '03', label: 'Slow down', image: '/media/december-2026/08-wellness-spa.webp',

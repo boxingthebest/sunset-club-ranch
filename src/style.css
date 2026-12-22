@@ -847,3 +847,35 @@ body[data-page="vision"] .mascot-dock--scout .mascot-dock__image { transform: ro
 @media (min-width: 900px) {
   body[data-page="festival"] .mascot-dock--lulu { left: auto; right: clamp(8px, 1.6vw, 28px); bottom: 8px; width: clamp(96px, 8vw, 132px); }
 }
+
+/* Stay page: every outdoor amenity, December 2026 photography */
+.amenity-editorial__cta { align-self: flex-start; margin-top: 30px; }
+.outdoor-amenities { background: var(--bone); }
+.outdoor-groups { display: grid; gap: clamp(48px, 6vw, 80px); margin-top: clamp(36px, 5vw, 64px); }
+.outdoor-group__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; padding-bottom: 16px; margin-bottom: 22px; border-bottom: 1px solid rgba(17,17,14,.14); }
+.outdoor-group__head .eyebrow { margin: 0; }
+.outdoor-group__head h3 { margin: 0 auto 0 0; font: italic 400 clamp(30px, 3.4vw, 46px)/1 var(--display); }
+.outdoor-group__head .status-badge { margin: 0; }
+.outdoor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 1100px) { .outdoor-grid { grid-template-columns: repeat(2, 1fr); } .outdoor-tile--wide { grid-column: span 2; } }
+
+.outdoor-tile { display: flex; flex-direction: column; padding: 0; border: 0; background: #fff; text-align: left; cursor: zoom-in; overflow: hidden; border-radius: 18px; box-shadow: 0 1px 0 rgba(17,17,14,.06); transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.outdoor-tile:hover, .outdoor-tile:focus-visible { transform: translateY(-3px); box-shadow: 0 18px 34px rgba(17,17,14,.14); }
+.outdoor-tile__media { display: block; aspect-ratio: 4 / 3; overflow: hidden; }
+.outdoor-tile__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+.outdoor-tile:hover img { transform: scale(1.04); }
+.outdoor-tile__copy { display: grid; gap: 6px; padding: 16px 18px 18px; color: var(--ink); }
+.outdoor-tile__copy strong { font: 600 15px/1.25 var(--body); letter-spacing: -.01em; }
+.outdoor-tile__copy small { color: rgba(17,17,14,.66); font-size: 13px; line-height: 1.55; }
+.outdoor-amenities__note { margin: clamp(36px, 4vw, 52px) 0 0; max-width: 760px; color: rgba(17,17,14,.6); font-size: 13px; line-height: 1.7; }
+@media (max-width: 640px) {
+  .outdoor-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .outdoor-tile { border-radius: 14px; }
+  .outdoor-tile__copy { padding: 12px 12px 14px; }
+  .outdoor-tile__copy strong { font-size: 13.5px; }
+  .outdoor-tile__copy small { font-size: 12px; line-height: 1.45; }
+}
+@media (max-width: 380px) {
+  .outdoor-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 380px) { .outdoor-tile--wide { grid-column: auto; } }

@@ -136,4 +136,8 @@ What changed:
 - Photo 10 (a lawn long-table dinner with guests) is used only with the label “Photograph · the great lawn”; it is not presented as included staffing or catering. The weddings page keeps its event-styling concept disclosures.
 - Small design fix: on desktop festival pages, Lulu’s host mascot sits bottom-right so it no longer covers the hero copy.
 
+### Every outdoor amenity — December 22, 2026
+
+The stay page adds `#outdoor-amenities` ("Every outdoor amenity. All yours."), four photo groups covering 24 outdoor amenities: pool & spa, 158-inch outdoor screen, pool deck, sauna/hammock lounge/outdoor shower/fire pit and the wellness restroom; outdoor kitchen, grills & pizza oven, outdoor bar, beer taps, palapa bar and the covered dining pergola; pickleball & basketball, sand volleyball, soccer field (day and dusk), giant chess, bocce & beanbag toss, putting green and ping-pong patio; outdoor movie nights, backyard fireplace & pergola, tree-lit arrival, gated entrance and the Sunset Club Ranch sign. Each tile is a lightbox photo taken in December 2026. The homepage Pool days and Play time moods link here. Use `scripts/export-december-photo.sh NN ...` to publish any other photo from the set with the same export settings.
+
 Hostaway listing 603473, Anneta Group checkout, FormSubmit to `dapenza444@gmail.com`, contacts, campaign attribution and QR guest-guide behavior are unchanged. No booking, payment or inquiry was submitted during QA. QA: production build, desktop (1440) and mobile (390) full-page screenshots of all public pages, broken-image and console-error crawl of the built site, and lightbox/gallery checks.

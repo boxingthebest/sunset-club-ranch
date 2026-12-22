@@ -240,6 +240,59 @@ function homePage() {
   return creatorHome({ picture, estateOverview, hopsWelcome })
 }
 
+// Every outdoor amenity, each shown with December 2026 photography (available now).
+function outdoorAmenitiesSection() {
+  const img = name => `${dec}/${name}.webp`
+  const groups = [
+    ['Pool & spa', 'Water and shade', [
+      [img('27-pool-dusk'), 'Heated pool & spa', 'Heated pool and spa with waterfall features, cabana loungers and fringe umbrellas, photographed at dusk.'],
+      [img('33-pool-big-screen'), '158-inch outdoor screen', 'The outdoor media wall by the pool, for daytime sports and evening movies.'],
+      [img('28-backyard-dusk'), 'Pool deck at dusk', 'Lounge seating around the heated pool as the string lights come on.'],
+      [img('08-wellness-spa'), 'Sauna, hammock lounge, outdoor shower & fire pit', 'The six-person sauna with hammock lounge, fire pit and outdoor shower in the wellness corner.'],
+      [img('92-outside-bathroom'), 'Restroom by the wellness corner', 'A dedicated outdoor restroom next to the sauna and hammock lounge.'],
+    ]],
+    ['Kitchen & bar', 'Food, drinks, sunset', [
+      [img('21-outdoor-kitchen-pergola'), 'Outdoor kitchen', 'A full outdoor kitchen under the covered pergola, steps from the pool.'],
+      [img('23-pizza-oven'), 'Grills & pizza oven', 'Grill counters and the pizza oven on the covered kitchen patio.'],
+      [img('76-outdoor-bar'), 'Outdoor bar', 'A bar with stools by the pool for drinks and gathering.'],
+      [img('78-beer-taps'), 'Beer taps', 'Beer taps at the outdoor bar (bring your own keg or growlers; no bar service included).'],
+      [img('77-palapa-putting-green'), 'Palapa bar', 'A palapa bar on the putting green, with lawn seating.'],
+      [img('25-outdoor-seating-pergola'), 'Covered dining pergola', 'A long table under the shaded pergola for group dinners outside.'],
+    ]],
+    ['Sport & lawn games', 'Courts, field, lawn', [
+      [img('30-courts-day'), 'Pickleball & basketball', 'A pickleball court with an adjacent basketball hoop; lit for evening play.'],
+      [img('31-volleyball-court'), 'Sand volleyball', 'A sand volleyball court on the lawn, with night lighting.'],
+      [img('88-soccer-field-day'), 'Soccer field', 'A backyard soccer field with goals behind the Main House.'],
+      [img('89-soccer-field-dusk'), 'Soccer field at dusk', 'The soccer field under its evening glow lighting.'],
+      [img('14-giant-chess-day'), 'Giant lawn chess', 'An oversized chess set on the great lawn.'],
+      [img('24-bocce-beanbag-night'), 'Bocce & beanbag toss', 'Bocce and cornhole with beanbag seating, lit for the evening.'],
+      [img('26-putting-green'), 'Putting green', 'A putting green under the string lights.'],
+      [img('57-ping-pong'), 'Ping-pong patio', 'A covered ping-pong patio shared by the Main House and Guest House 1.'],
+    ]],
+    ['Fire, lights & arrival', 'Ranch evenings', [
+      [img('20-movie-screen-night'), 'Outdoor movie nights', 'The 158-inch outdoor screen by the pool after dark.'],
+      [img('32-backyard-fireplace'), 'Outdoor fireplace & pergola', 'A backyard fireplace and pergola with seating and string lights.'],
+      [img('07-front-entrance-night'), 'Tree-lit arrival', 'The front entrance and driveway glowing under the lit trees.'],
+      [img('16-gate'), 'Gated entrance', 'A gated, private entrance with the stone gate pillar.'],
+      [img('17-sign-day'), 'Sunset Club Ranch sign', 'The Sunset Club Ranch sign at the entrance.'],
+    ]],
+  ]
+  const tile = ([src, name, copy], i) => `<button class="outdoor-tile reveal${i === 0 && name !== 'Outdoor kitchen' ? ' outdoor-tile--wide' : ''}" type="button" data-lightbox="${src}" data-alt="${name} at Sunset Club Ranch" aria-label="Enlarge: ${name}">
+            <span class="outdoor-tile__media">${picture(src, name + ' at Sunset Club Ranch')}</span>
+            <span class="outdoor-tile__copy"><strong>${name}</strong><small>${copy}</small></span>
+          </button>`
+  return `<section class="outdoor-amenities section-pad" id="outdoor-amenities">
+        ${editorialHeader('Outside on the estate', 'Every outdoor amenity. All yours.', 'Pool and spa, kitchen, bars, courts, soccer, lawn games, fire-lit evenings and the wellness corner—all across the five acres, and all available now. Tap any photo to enlarge.')}
+        <div class="outdoor-groups">
+          ${groups.map(([kicker, title, tiles]) => `<div class="outdoor-group">
+            <div class="outdoor-group__head reveal"><p class="eyebrow">${kicker}</p><h3>${title}</h3><p class="status-badge">Available now</p></div>
+            <div class="outdoor-grid">${tiles.map(tile).join('')}</div>
+          </div>`).join('')}
+        </div>
+        <p class="outdoor-amenities__note reveal">Every photo on this section was taken at Sunset Club Ranch in December 2026. Equipment is shared; lights, the pizza oven and media wall are operated per the host instructions.</p>
+      </section>`
+}
+
 function stayPage() {
   const gallery = [
     [decMainBackyard, 'Main backyard with the heated pool, cabanas, coral parasols and 158-inch outdoor media wall'],
@@ -280,8 +333,9 @@ function stayPage() {
       </section>
       <section class="amenity-editorial">
         <figure class="amenity-editorial__image reveal">${picture(decMainBackyard, 'Sunset Club Ranch resort pool deck with cabanas, coral parasols, and the 158-inch outdoor media wall')}</figure>
-        <div class="amenity-editorial__copy reveal"><p class="eyebrow eyebrow--light">Outside, all day</p><h2>Pool water.<br />Warm shade.<br />No agenda.</h2><p>Move from the heated pool and spa with waterfall features to the 158-inch outdoor media wall, cabana loungers, the hammock lounge and sauna, and fire-lit evenings.</p><ul><li>Heated pool, spa, and waterfall features</li><li>158-inch outdoor media wall</li><li>Six-person sauna, hammock lounge &amp; outdoor shower</li><li>Outdoor kitchen, pizza oven and outdoor bar</li></ul></div>
+        <div class="amenity-editorial__copy reveal"><p class="eyebrow eyebrow--light">Outside, all day</p><h2>Pool water.<br />Warm shade.<br />No agenda.</h2><p>Move from the heated pool and spa with waterfall features to the 158-inch outdoor media wall, cabana loungers, the hammock lounge and sauna, and fire-lit evenings.</p><ul><li>Heated pool, spa, and waterfall features</li><li>158-inch outdoor media wall</li><li>Six-person sauna, hammock lounge &amp; outdoor shower</li><li>Outdoor kitchen, pizza oven and outdoor bar</li></ul><a class="button amenity-editorial__cta" href="#outdoor-amenities">See every outdoor amenity</a></div>
       </section>
+      ${outdoorAmenitiesSection()}
       <section class="lawn-film" id="the-lawn">
         <video autoplay muted loop playsinline preload="metadata" poster="${decAerialDusk}" aria-label="The expansive lawn and mountain view at Sunset Club Ranch">
           <source src="/media/video/lawn-current.mp4" type="video/mp4" />
