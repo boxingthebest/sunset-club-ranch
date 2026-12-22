@@ -842,3 +842,8 @@ body[data-page="vision"] .mascot-dock--scout .mascot-dock__image { transform: ro
   .direct-calendar { grid-template-columns: minmax(0, 1fr); }
   .direct-calendar__panel { order: -1; }
 }
+
+/* Festival hero: keep the Lulu host mascot clear of the hero copy on desktop. */
+@media (min-width: 900px) {
+  body[data-page="festival"] .mascot-dock--lulu { left: auto; right: clamp(8px, 1.6vw, 28px); bottom: 8px; width: clamp(96px, 8vw, 132px); }
+}

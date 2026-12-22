@@ -32,15 +32,13 @@ pnpm build
 
 Published, optimized website media lives in `public/media/`:
 
-- `estate/` contains current Sunset Club Ranch photography.
-- `october-2026/` contains web-optimized owner-supplied aerial, renovated dining room, recreation courts, front entry, garden, and outdoor lounge images, plus **separately labeled** illustrative arrival, sauna, and sofa-styling studies. The aerial has a smaller responsive mobile export.
-- `incoming-media/4k-masters/` contains preservation-focused restored masters used to export the active current-property photographs.
-- `art/` contains owner-supplied images of artwork in current interiors.
-- `current-upgrades/` contains owner-supplied visualizations of completed work awaiting fresh photography.
-- `event-concepts/` contains AI-assisted styling studies grounded in authentic property photographs and disclosed as concepts in the interface. The Wedding & Events hero (`wedding-hero-blue-hour.webp`) is an event-styling concept built from an authentic Sunset Club Ranch blue-hour pool photograph; it is never presented as a documentary record of a past event.
-- `vision-2027/` contains future concept renderings.
-- `video/lawn-current.mp4` is authentic current-property footage. `video/wellness-sauna-to-courtyard-2027.mp4` begins with the installed sauna, then transitions to the separately labeled future Med Spa courtyard direction.
-- `video/` contains web-optimized current-property and clearly labeled future-direction video.
+- `december-2026/` contains the Anneta Group December 2026 estate photography used across the public pages (see the December 2026 section below). Only referenced photos are published.
+- `og/` contains the 1200×630 social-share cards (one per public page), taken from the December 2026 set.
+- `estate-overview/sunset-club-ranch-aerial-view-20261222.{webp,jpg}` is the owner-labeled drone photograph behind the estate overview and zoom viewer (December 2026).
+- `event-concepts/` contains AI-assisted styling studies grounded in authentic property photographs and disclosed as concepts in the interface. The weddings gallery mixes December 2026 estate photographs (labeled “December 2026 photograph”) with styling concepts (labeled as concepts).
+- `vision-2027/` contains future concept renderings for the barn and Med Spa courtyard direction.
+- `video/` contains current-property footage, including `hero-day-to-night-20261222.mp4` (a silent day-to-night edit of December 2026 photographs), and clearly labeled future-direction video such as `wellness-sauna-to-courtyard-2027.mp4`.
+- `guest-guide/current-listing/` holds the QR guest-guide photographs, refreshed in December 2026 with the same filenames and aspect ratios.
 
 Original high-resolution supplied files are intentionally kept outside version control in `incoming-media/`. Run `scripts/process-media.sh` on the persistent development computer to rebuild web derivatives from those sources. Historical property photographs are intentionally excluded; active pages use only newly supplied current-property media or clearly labeled concepts.
 
@@ -123,3 +121,19 @@ The QR headline remains exactly “Welcome to Sunset Club Ranch”; no prior gue
 The Hops welcome is being refined from the earlier lightweight character motion into a silent, illustrated serving scene: Hops is the sole bartender behind the redesigned bar, pouring and serving colorful desert margaritas to Lulu and Scout, who sip and toast as his guests. Their recognizable identities and the new bar design are retained. The visible bartender caption remains Hops, and no retired horse name or artwork is restored.
 
 The shared 16:9 scene uses `hops-serving-crew-20261209.mp4` with `hops-serving-crew-20261209-poster.webp`, and the existing approved new-bar layers only as an emergency illustration fallback. The player defers the MP4 until eligible in-view play, runs once without looping, supports replay and pause/resume, pauses offscreen or in a background tab, and stays on the new serving poster for reduced-motion or save-data preferences. Playback failure keeps the still scene rather than a blank video. Both homepage and QR guest guide share the same player; the QR greeting stays generic. This section supersedes the CSS welcome performance described above.
+
+## December 2026 photo refresh — December 22, 2026
+
+Source: Dropbox folder `2026 December Updated Sunset Club Ranch / Anneta Group Dec 2026 Photos` (91 files, Photo 01–92; Photo 87 was not supplied). Originals are downloaded with `scripts/fetch-dropbox-photos.py` into ignored `incoming-media/december-2026/`; `scripts/process-december-photos.sh` exports web derivatives (max 2400px, WebP quality 84) to `public/media/december-2026/NN-slug.webp`, the page OG cards to `public/media/og/`, the labeled aerial (preview, full JPG for the viewer, ratio 3:2) to `public/media/estate-overview/`, and the guest-guide replacements in `public/media/guest-guide/current-listing/`. `scripts/make-hero-film.sh` builds the silent 1280×720 day-to-night homepage film from Photos 04 → 27 → 20 → 24.
+
+What changed:
+
+- Every public page (`/`, stay, weddings, corporate, festival-weekends, after-dark, vision-2027, book-direct) now uses December 2026 photography for its hero, OG image, preload and JSON-LD image. Hero images remain distinct per page: home 01, stay 34, weddings 10, corporate 25, festival 27, after-dark 20, book-direct 86, vision-2027 08.
+- The stay page has a new 21-photo gallery, editorial home images (35, 47, 37, 39), and a 21-item “New on the estate” list built from the current set. The old Airbnb-gallery, October 2026 study and current-upgrade visualization files are removed; only referenced photos are published.
+- Owner-labeled aerial (Photo 03) replaces the illustrated estate map in the overview and zoom viewer. Its caption states it is a labeled aerial photograph, December 2026, and that labels are not a survey map.
+- The owner’s aerial labels confirm these are installed now: six-person sauna, hammock lounge, outdoor shower, fire pit, restroom by the wellness corner, soccer field, giant chess, bocce, outdoor bar, palapa bar at the putting green, game room, bunk/shuffleboard/arcade room, koolfog misting and property-wide Wi-Fi. Copy that previously called the hammocks, outdoor shower, soccer or restroom “planned” now lists them as available. The cold plunge and the expanded planted courtyard remain planned, and the barn remains a vision-2027 concept. All pages state this split.
+- Guest guide: same filenames and aspect ratios, new December photography, updated alt text, a restroom-by-the-sauna note, and the sauna card retitled “Sauna & hammock lounge”.
+- Photo 10 (a lawn long-table dinner with guests) is used only with the label “Photograph · the great lawn”; it is not presented as included staffing or catering. The weddings page keeps its event-styling concept disclosures.
+- Small design fix: on desktop festival pages, Lulu’s host mascot sits bottom-right so it no longer covers the hero copy.
+
+Hostaway listing 603473, Anneta Group checkout, FormSubmit to `dapenza444@gmail.com`, contacts, campaign attribution and QR guest-guide behavior are unchanged. No booking, payment or inquiry was submitted during QA. QA: production build, desktop (1440) and mobile (390) full-page screenshots of all public pages, broken-image and console-error crawl of the built site, and lightbox/gallery checks.

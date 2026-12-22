@@ -1,4 +1,5 @@
-const gallery = '/media/airbnb-gallery'
+// December 2026 owner-supplied photography (scripts/process-december-photos.sh).
+const dec = '/media/december-2026'
 const arrow = '<span aria-hidden="true">↗</span>'
 
 export function creatorHome({ picture, estateOverview, hopsWelcome }) {
@@ -6,8 +7,8 @@ export function creatorHome({ picture, estateOverview, hopsWelcome }) {
   <main id="main" class="creator-home creator-home--focused">
     <section class="club-hero" aria-labelledby="club-title">
       <div class="club-hero__visual">
-        ${picture(`${gallery}/pool-media-wall.jpg`, 'The real Sunset Club Ranch pool, coral parasols, cabanas, and outdoor media wall', 'club-hero__photo', 'eager')}
-        <video class="club-hero__film" data-club-hero-film data-src="https://files.manuscdn.com/user_upload_by_module/session_file/106775517/RsBtbTlFCAWjcavE.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        ${picture(`${dec}/01-main-backyard.webp`, 'The real Sunset Club Ranch backyard: heated pool, cabanas, coral parasols and the outdoor media wall', 'club-hero__photo', 'eager')}
+        <video class="club-hero__film" data-club-hero-film data-src="/media/video/hero-day-to-night-20261222.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
         <div class="club-hero__photo-shade"></div>
       </div>
       <div class="club-hero__opening club-container">
@@ -22,7 +23,7 @@ export function creatorHome({ picture, estateOverview, hopsWelcome }) {
       </div>
       <div class="club-hero__foot club-container">
         <button class="club-film-control" data-hero-film-control type="button" aria-pressed="false">Play ranch film</button>
-        <span class="club-photo-credit">Day-to-night edit · actual ranch photographs</span>
+        <span class="club-photo-credit">Day-to-night edit · December 2026 ranch photographs</span>
       </div>
     </section>
 
@@ -34,8 +35,8 @@ export function creatorHome({ picture, estateOverview, hopsWelcome }) {
       <div class="club-homes__heading reveal"><div class="club-section-heading"><p class="eyebrow">Come inside. Make yourself at home.</p><h2 id="homes-heading">One estate.<br /><em>Three places to land.</em></h2></div><a class="button button--sunset" href="/stay.html#photos">View photos ${arrow}</a></div>
       <dl class="club-estate-facts" aria-label="Private estate at a glance"><div><dt>Homes</dt><dd>3</dd></div><div><dt>Bedrooms</dt><dd>9</dd></div><div><dt>Bathrooms</dt><dd>6</dd></div><div><dt>Private acres</dt><dd>5</dd></div></dl>
       <div class="club-homes__collage reveal">
-        <figure class="club-homes__main"><button type="button" data-lightbox="${gallery}/fireplace-wall.jpg" data-alt="The Main House living room at Sunset Club Ranch" aria-label="Enlarge the Main House living room photograph">${picture(`${gallery}/fireplace-wall.jpg`, 'The Main House living room with the linear fireplace, current wood flooring, and television')}</button><figcaption>The social heart</figcaption></figure>
-        <figure class="club-homes__bedroom"><button type="button" data-lightbox="${gallery}/bedroom-queen.jpeg" data-alt="A guest bedroom at Sunset Club Ranch" aria-label="Enlarge the guest bedroom photograph">${picture(`${gallery}/bedroom-queen.jpeg`, 'A guest bedroom at Sunset Club Ranch')}</button><figcaption>Your quiet corner</figcaption></figure>
+        <figure class="club-homes__main"><button type="button" data-lightbox="${dec}/35-living-room-wide.webp" data-alt="The Main House living room at Sunset Club Ranch" aria-label="Enlarge the Main House living room photograph">${picture(`${dec}/35-living-room-wide.webp`, 'The Main House living room with the linear fireplace, wood flooring, and 90-inch TV')}</button><figcaption>The social heart</figcaption></figure>
+        <figure class="club-homes__bedroom"><button type="button" data-lightbox="${dec}/47-master-suite.webp" data-alt="The Main House master suite at Sunset Club Ranch" aria-label="Enlarge the master suite photograph">${picture(`${dec}/47-master-suite.webp`, 'The Main House master suite bedroom at Sunset Club Ranch')}</button><figcaption>Your quiet corner</figcaption></figure>
         <div class="club-homes__rooms" aria-label="The three homes"><div><h3>Main House</h3><p>4 bedrooms · 3 bathrooms</p></div><div><h3>Guest House 1</h3><p>2 bedrooms · 2 bathrooms</p></div><div><h3>Guest House 2</h3><p>3 bedrooms · 1 bathroom</p></div><a class="club-inline-link" href="/stay.html#explore-estate">See the full layout ${arrow}</a></div>
       </div>
       <p class="club-homes__summary">Shared moments outside. Your own corner when the day winds down. All three homes are part of one private estate stay.</p>
@@ -51,12 +52,12 @@ export function creatorHome({ picture, estateOverview, hopsWelcome }) {
           <button id="mood-tab-night" type="button" role="tab" aria-selected="false" aria-controls="mood-panel" tabindex="-1" data-mood="night"><span aria-hidden="true">04</span> Ranch nights</button>
         </div>
         <div class="club-mood-panel" id="mood-panel" role="tabpanel" aria-labelledby="mood-tab-pool" tabindex="0">
-          <figure class="club-mood-photo"><img data-mood-image src="${gallery}/pool-coral-parasols.jpeg" alt="The Sunset Club Ranch pool with coral parasols" loading="lazy" decoding="async" /><figcaption data-mood-caption>Pool & spa · part of your stay</figcaption></figure>
+          <figure class="club-mood-photo"><img data-mood-image src="${dec}/04-pool-fringe-umbrellas.webp" alt="The Sunset Club Ranch pool with fringe umbrellas and cabana shade" loading="lazy" decoding="async" /><figcaption data-mood-caption>Pool & spa · part of your stay</figcaption></figure>
           <div class="club-mood-story"><span class="club-mood-number" aria-hidden="true" data-mood-number>01</span><p class="eyebrow" data-mood-kicker>Out-of-office energy</p><h3 data-mood-title>Pool days.<br /><em>No agenda.</em></h3><p data-mood-copy>Coral parasols, cabana shade, a heated pool and spa, and a 158-inch outdoor screen. Stay out a little longer.</p><a class="club-inline-link" data-mood-link href="/stay.html#current-upgrades"><span data-mood-link-text>Explore the pool & amenities</span> ${arrow}</a></div>
         </div>
         <p class="club-moods__hint">Tap a mood. Picture your weekend.</p>
         <div class="club-film club-moments">
-          <div class="club-moments__intro"><p class="eyebrow">Little moments. Real ranch.</p><h3>Room to roam.<br /><em>Space to reset.</em></h3><p>A few quiet moments from the actual grounds and inside the sauna. Both clips are silent.</p><a class="club-inline-link" href="/vision-2027.html">Spa Sanctuary: now & next ${arrow}</a><p class="club-moments__note">Sauna available now. Cold plunge, Bali-style shower, and expanded wellness courtyard are planned, not included amenities.</p></div>
+          <div class="club-moments__intro"><p class="eyebrow">Little moments. Real ranch.</p><h3>Room to roam.<br /><em>Space to reset.</em></h3><p>A few quiet moments from the actual grounds and inside the sauna. Both clips are silent.</p><a class="club-inline-link" href="/vision-2027.html">Spa Sanctuary: now & next ${arrow}</a><p class="club-moments__note">Sauna, hammock lounge, outdoor shower and fire pit available now. Cold plunge and expanded wellness courtyard are planned, not included amenities.</p></div>
           <div class="club-film__frame club-film__moments">
             <figure class="club-snippet" data-property-snippet>
               <div class="club-snippet__scene"><img src="https://files.manuscdn.com/user_upload_by_module/session_file/106775517/YraATjVDujGlgSyc.webp" alt="The real ranch lawn, palms, blue sky and mountain backdrop" width="540" height="960" loading="lazy" decoding="async" /><video id="grounds-snippet" data-src="https://files.manuscdn.com/user_upload_by_module/session_file/106775517/zVaduTFbiZAadCau.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>

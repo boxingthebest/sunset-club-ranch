@@ -22,23 +22,37 @@ const navItems = [
   ['Vision 2027', '/vision-2027.html'],
 ]
 
-const airbnbGallery = '/media/airbnb-gallery'
-const airbnbPoolHero = `${airbnbGallery}/pool-media-wall.jpg`
-const airbnbPoolDay = `${airbnbGallery}/pool-coral-parasols.jpeg`
-const airbnbMediaWallNight = `${airbnbGallery}/media-wall-night.jpeg`
-const airbnbArrivalAerial = `${airbnbGallery}/arrival-aerial-night.jpg`
-const airbnbMiniGolfDusk = `${airbnbGallery}/mini-golf-at-dusk.jpg`
-const airbnbCourts = `${airbnbGallery}/recreation-courts.jpg`
-const airbnbCourtsNight = `${airbnbGallery}/recreation-courts-night.png`
-const airbnbFireplaceWall = `${airbnbGallery}/fireplace-wall.jpg`
-const airbnbDiningRoom = `${airbnbGallery}/dining-room.jpeg`
-const airbnbBedroom = `${airbnbGallery}/bedroom-queen.jpeg`
-const airbnbOutdoorKitchen = `${airbnbGallery}/outdoor-kitchen-pizza-oven.jpeg`
-const airbnbPingPong = `${airbnbGallery}/ping-pong-poolside.jpeg`
-const weddingHeroConcept = '/media/event-concepts/wedding-hero-blue-hour.webp'
-const currentUpgradesMedia = '/media/current-upgrades'
-const currentKitchen = `${currentUpgradesMedia}/kitchen-new-chairs.webp`
-const installedSauna = `${currentUpgradesMedia}/sauna-installed.webp`
+// December 2026 owner-supplied photography of the current estate.
+// Source originals live in ignored incoming-media/december-2026/ and are
+// exported by scripts/process-december-photos.sh.
+const dec = '/media/december-2026'
+const decMainBackyard = `${dec}/01-main-backyard.webp`
+const decAerialProperty = `${dec}/02-aerial-property.webp`
+const decPoolFringe = `${dec}/04-pool-fringe-umbrellas.webp`
+const decWellnessSpa = `${dec}/08-wellness-spa.webp`
+const decLawnDinner = `${dec}/10-lawn-dinner.webp`
+const decFrontDay = `${dec}/11-front-entrance-day.webp`
+const decDiningScreen = `${dec}/12-dining-room-screen.webp`
+const decChessNight = `${dec}/13-giant-chess-night.webp`
+const decMovieTwilight = `${dec}/19-movie-screen-twilight.webp`
+const decMovieNight = `${dec}/20-movie-screen-night.webp`
+const decOutdoorKitchen = `${dec}/22-outdoor-kitchen-grill.webp`
+const decPizzaOven = `${dec}/23-pizza-oven.webp`
+const decBocceNight = `${dec}/24-bocce-beanbag-night.webp`
+const decPergola = `${dec}/25-outdoor-seating-pergola.webp`
+const decPoolDusk = `${dec}/27-pool-dusk.webp`
+const decCourtsNight = `${dec}/29-courts-night.webp`
+const decCourtsDay = `${dec}/30-courts-day.webp`
+const decPoolBigScreen = `${dec}/33-pool-big-screen.webp`
+const decLivingRoom = `${dec}/34-living-room.webp`
+const decLivingWide = `${dec}/35-living-room-wide.webp`
+const decDiningRoom = `${dec}/37-dining-room.webp`
+const decKitchen = `${dec}/39-kitchen.webp`
+const decMasterSuite = `${dec}/47-master-suite.webp`
+const decPingPong = `${dec}/57-ping-pong.webp`
+const decBunkLounge = `${dec}/62-gh1-bunk-lounge.webp`
+const decAerialDusk = `${dec}/86-aerial-dusk.webp`
+const installedSauna = decWellnessSpa
 
 function logo(mark = false) {
   return `<span class="brand ${mark ? 'brand--hero' : ''}"><span>Sunset Club</span><small>Ranch</small></span>`
@@ -227,26 +241,49 @@ function homePage() {
 }
 
 function stayPage() {
+  const gallery = [
+    [decMainBackyard, 'Main backyard with the heated pool, cabanas, coral parasols and 158-inch outdoor media wall'],
+    [decPoolFringe, 'Pool deck with fringe umbrellas and the main house behind'],
+    [decPoolBigScreen, 'Pool deck and the outdoor media wall at dusk'],
+    [decWellnessSpa, 'Wellness corner with the six-person sauna, hammock lounge, fire pit and outdoor shower'],
+    [decCourtsDay, 'Pickleball and basketball court'],
+    [decCourtsNight, 'Illuminated pickleball and basketball court after dark'],
+    [decChessNight, 'Giant lawn chess under string lights'],
+    [decLawnDinner, 'Long-table dinner on the great lawn'],
+    [decOutdoorKitchen, 'Outdoor kitchen with grills under the pergola'],
+    [decPizzaOven, 'Outdoor pizza oven'],
+    [decDiningScreen, 'Main House dining room with leather chairs and the media wall'],
+    [decLivingWide, 'Main House living room with the linear fireplace, wood floors and 90-inch TV'],
+    [decKitchen, 'Main House kitchen with island seating'],
+    [decMasterSuite, 'Main House master suite bedroom'],
+    [decBunkLounge, 'Guest House 1 bunk room with lounge, arcade and shuffleboard'],
+    [`${dec}/68-gh2-living.webp`, 'Guest House 2 living room'],
+    [`${dec}/18-game-room-pool-table.webp`, 'Main House game room with pool table and media wall'],
+    [`${dec}/26-putting-green.webp`, 'Putting green under string lights'],
+    [`${dec}/88-soccer-field-day.webp`, 'Backyard soccer field behind the main house'],
+    [decAerialDusk, 'Aerial view of the five-acre estate at dusk'],
+    [decMovieNight, 'Outdoor movie night by the pool'],
+  ]
   return `
     <main id="main">
-      ${pageHero({image: airbnbFireplaceWall, alt:'Sunset Club Ranch fireplace and 90-inch TV in the main living room', eyebrow:'The private estate', title:'Come inside.<br /><em>Stay a while.</em>', copy:'A fireplace-lit social room with a 90-inch TV, three private homes, and five acres that give the whole group room to settle into its own rhythm.', cta:'Request dates', secondary:'See the homes', variant:'interior', motion:'<canvas class="page-natural-motion" data-natural-motion="fire" aria-hidden="true"></canvas>', effect:'<div class="stay-hearth-glow page-impact" aria-hidden="true"><span></span><i></i></div>'})}
+      ${pageHero({image: decLivingRoom, alt:'Main House living room with the linear fireplace and 90-inch TV at Sunset Club Ranch', eyebrow:'The private estate', title:'Come inside.<br /><em>Stay a while.</em>', copy:'A fireplace-lit social room with a 90-inch TV, three private homes, and five acres that give the whole group room to settle into its own rhythm.', cta:'Request dates', secondary:'See the homes', variant:'interior', motion:'<canvas class="page-natural-motion" data-natural-motion="fire" aria-hidden="true"></canvas>', effect:'<div class="stay-hearth-glow page-impact" aria-hidden="true"><span></span><i></i></div>'})}
       <section class="section-pad" id="story">
         ${editorialHeader('The homes', 'Together, without being on top of one another.', 'Three distinct homes share one relaxed design language: warm wood, clean white walls, collected art, shaded thresholds, and an easy connection to the grounds.')}
         <div class="home-cards">
           ${[
-            ['01', 'The social heart', 'A fireplace-lit room with a 90-inch TV for movie nights, shared meals, and an easy connection to the outdoors.', airbnbFireplaceWall],
-            ['02', 'Around the table', 'A bright kitchen and dining space with new caramel leather chairs makes it easy to bring everyone together.', currentKitchen],
-            ['03', 'A place to retreat', 'Private rooms across three homes give the group space to settle in at the end of the day.', airbnbBedroom],
-          ].map(([n, title, copy, image, label]) => `<article class="home-card reveal"><figure>${picture(image, label ? 'Living room with proposed sofa styling; current floors, rug, table, and artwork' : title)}${label ? `<figcaption>${label}</figcaption>` : ''}</figure><div><span>${n}</span><h3>${title}</h3><p>${copy}</p></div></article>`).join('')}
+            ['01', 'The social heart', 'A fireplace-lit living room with a 90-inch TV, plus a game room with a pool table, for movie nights and shared meals.', decLivingWide, 'Main House living room'],
+            ['02', 'Around the table', 'A bright kitchen and dining room with caramel leather chairs makes it easy to bring everyone together.', decDiningRoom, 'Main House dining room'],
+            ['03', 'A place to retreat', 'Nine bedrooms across three homes—including a bunk room in Guest House 1—give the group space to settle in at the end of the day.', decMasterSuite, 'Main House master suite'],
+          ].map(([n, title, copy, image, label]) => `<article class="home-card reveal"><figure>${picture(image, title)}${label ? `<figcaption>${label}</figcaption>` : ''}</figure><div><span>${n}</span><h3>${title}</h3><p>${copy}</p></div></article>`).join('')}
         </div>
-        <p class="home-cards__note reveal">Current Airbnb-gallery photography is shown for the living room and bedroom. The kitchen and dining image reflects the completed new chairs currently at the estate.</p>
+        <p class="home-cards__note reveal">All photography on this page was taken at the estate in December 2026 and shows the current interiors, furniture and amenities.</p>
       </section>
       <section class="amenity-editorial">
-        <figure class="amenity-editorial__image reveal">${picture(airbnbPoolHero, 'Sunset Club Ranch resort pool deck with cabanas, coral parasols, and 158-inch outdoor media wall')}</figure>
-        <div class="amenity-editorial__copy reveal"><p class="eyebrow eyebrow--light">Outside, all day</p><h2>Pool water.<br />Warm shade.<br />No agenda.</h2><p>Move from the heated pool and spa with waterfall features to the 158-inch outdoor media wall, cabana loungers, long-table dining, sauna time, and fire-lit evenings.</p><ul><li>Heated pool, spa, and waterfall features</li><li>158-inch outdoor media wall</li><li>Six-person sauna</li><li>One outdoor kitchen and pizza oven</li></ul></div>
+        <figure class="amenity-editorial__image reveal">${picture(decMainBackyard, 'Sunset Club Ranch resort pool deck with cabanas, coral parasols, and the 158-inch outdoor media wall')}</figure>
+        <div class="amenity-editorial__copy reveal"><p class="eyebrow eyebrow--light">Outside, all day</p><h2>Pool water.<br />Warm shade.<br />No agenda.</h2><p>Move from the heated pool and spa with waterfall features to the 158-inch outdoor media wall, cabana loungers, the hammock lounge and sauna, and fire-lit evenings.</p><ul><li>Heated pool, spa, and waterfall features</li><li>158-inch outdoor media wall</li><li>Six-person sauna, hammock lounge &amp; outdoor shower</li><li>Outdoor kitchen, pizza oven and outdoor bar</li></ul></div>
       </section>
       <section class="lawn-film" id="the-lawn">
-        <video autoplay muted loop playsinline preload="metadata" poster="${airbnbArrivalAerial}" aria-label="The expansive lawn and mountain view at Sunset Club Ranch">
+        <video autoplay muted loop playsinline preload="metadata" poster="${decAerialDusk}" aria-label="The expansive lawn and mountain view at Sunset Club Ranch">
           <source src="/media/video/lawn-current.mp4" type="video/mp4" />
         </video>
         <div class="lawn-film__veil"></div>
@@ -268,44 +305,40 @@ function stayPage() {
           <div><span>11</span><strong>New fireplace + floors</strong></div>
           <div><span>12</span><strong>Property-wide Wi-Fi</strong></div>
           <div><span>13</span><strong>Updated HVAC & plumbing</strong></div>
+          <div><span>14</span><strong>Hammock lounge, outdoor shower & fire pit</strong></div>
+          <div><span>15</span><strong>Soccer field</strong></div>
+          <div><span>16</span><strong>Giant lawn chess & bocce</strong></div>
+          <div><span>17</span><strong>Outdoor bar with beer taps</strong></div>
+          <div><span>18</span><strong>Palapa bar at the putting green</strong></div>
+          <div><span>19</span><strong>Game room with pool table</strong></div>
+          <div><span>20</span><strong>Bunk room, shuffleboard & arcade</strong></div>
+          <div><span>21</span><strong>Restroom by the wellness corner</strong></div>
         </div>
-        <p class="new-estate__note reveal">All listed additions are complete and available today. Current photography is shown where available; every illustrative view is transparently labeled.</p>
+        <p class="new-estate__note reveal">All listed additions are complete and available today, shown in December 2026 photography.</p>
       </section>
       <section class="current-upgrades-showcase" id="current-upgrades">
           <div class="current-upgrades-showcase__copy reveal"><p class="status-badge">Completed · available today</p><p class="eyebrow eyebrow--light">The estate, newly finished</p><h2>More glow.<br />More ways to gather.</h2><p>The 158-inch outdoor media wall sets the tone for a true resort day: pool, cabanas, coral parasols, waterfall features, sauna time, and all the space your group needs to stay out a little longer.</p><p class="fine-print fine-print--light">The six-person sauna, new kitchen seating, media wall, pool upgrades, fire pits, and outdoor recreation amenities are already part of the property.</p></div>
           <div class="current-upgrades-showcase__media reveal">
-          <figure>${picture(airbnbPoolHero,'Sunset Club Ranch pool deck with cabanas, coral parasols, and 158-inch outdoor media wall')}<figcaption>158-inch outdoor media wall · current Airbnb-gallery photograph</figcaption></figure>
-          <figure>${picture(installedSauna,'Installed six-person sauna at Sunset Club Ranch')}<figcaption>Six-person sauna · available now</figcaption></figure>
-          <figure>${picture(currentKitchen,'Sunset Club Ranch kitchen with new caramel leather dining chairs')}<figcaption>Kitchen gathering table · current photograph</figcaption></figure>
-          <figure>${picture(airbnbOutdoorKitchen,'Open-air outdoor kitchen with grills and pizza oven at Sunset Club Ranch')}<figcaption>Outdoor kitchen · grills + pizza oven</figcaption></figure>
-          <figure>${picture(airbnbPingPong,'Poolside ping-pong table at Sunset Club Ranch')}<figcaption>Poolside ping pong · current Airbnb-gallery photograph</figcaption></figure>
-          <figure>${picture(airbnbArrivalAerial,'Sunset Club Ranch entry and five-acre grounds at dusk')}<figcaption>Arrival and grounds · current Airbnb-gallery photograph</figcaption></figure>
-          <figure>${picture(airbnbPoolDay,'Sunset Club Ranch pool with coral parasols')}<figcaption>Pool day · current Airbnb-gallery photograph</figcaption></figure>
-          <figure>${picture(airbnbCourtsNight,'Illuminated recreation courts at Sunset Club Ranch')}<figcaption>Recreation after dark · current Airbnb-gallery photograph</figcaption></figure>
+          <figure>${picture(decMainBackyard,'Sunset Club Ranch pool deck with cabanas, coral parasols, and the 158-inch outdoor media wall')}<figcaption>158-inch outdoor media wall · December 2026 photograph</figcaption></figure>
+          <figure>${picture(decWellnessSpa,'Wellness corner with the installed six-person sauna, hammock lounge, fire pit and outdoor shower')}<figcaption>Sauna, hammock lounge &amp; shower · available now</figcaption></figure>
+          <figure>${picture(decDiningRoom,'Main House dining room with caramel leather chairs')}<figcaption>Dining room · current photograph</figcaption></figure>
+          <figure>${picture(decOutdoorKitchen,'Outdoor kitchen with grills under the pergola at Sunset Club Ranch')}<figcaption>Outdoor kitchen · grills + pizza oven</figcaption></figure>
+          <figure>${picture(decPingPong,'Ping-pong table on the covered patio at Sunset Club Ranch')}<figcaption>Ping-pong patio · current photograph</figcaption></figure>
+          <figure>${picture(decAerialDusk,'Aerial view of the Sunset Club Ranch estate at dusk')}<figcaption>Arrival and grounds · December 2026 photograph</figcaption></figure>
+          <figure>${picture(decPoolFringe,'Sunset Club Ranch pool with fringe umbrellas')}<figcaption>Pool day · current photograph</figcaption></figure>
+          <figure>${picture(decCourtsNight,'Illuminated pickleball and basketball court at Sunset Club Ranch')}<figcaption>Recreation after dark · current photograph</figcaption></figure>
         </div>
       </section>
       <section class="section-pad" id="photos">
         ${editorialHeader('A closer look', 'Details make the stay.')}
         <div class="gallery-grid">
-          ${[
-            [airbnbPoolHero, 'Resort pool deck with the 158-inch outdoor media wall'],
-            [airbnbPoolDay, 'Resort pool with coral parasols'],
-            [airbnbCourts, 'Pickleball and sand volleyball courts'],
-            [currentKitchen, 'Kitchen and dining space with new caramel leather chairs'],
-            [airbnbOutdoorKitchen, 'Outdoor kitchen with grills and pizza oven'],
-            [airbnbPingPong, 'Poolside ping-pong table'],
-            [installedSauna, 'Installed six-person sauna'],
-            [airbnbArrivalAerial, 'Front entry and grounds at dusk'],
-            [airbnbMediaWallNight, 'Outdoor media wall at dusk'],
-            [airbnbFireplaceWall, 'Fireplace and media wall'],
-            [airbnbBedroom, 'Bedroom'],
-          ].map(([src, alt]) => `<button class="gallery-item reveal" type="button" data-lightbox="${src}" data-alt="${alt}" aria-label="Open ${alt.toLowerCase()}">${picture(src, alt)}</button>`).join('')}
+          ${gallery.map(([src, alt]) => `<button class="gallery-item reveal" type="button" data-lightbox="${src}" data-alt="${alt}" aria-label="Open ${alt.toLowerCase()}">${picture(src, alt)}</button>`).join('')}
         </div>
       </section>
       ${estateOverview()}
       ${planningAnswers('Plan your stay', 'A private estate stay in Indio, made simple.', [
         ['Can our group stay together?', 'The estate brings together three homes and nine bedrooms on five private acres. Tell us your group size and dates so we can confirm the best fit.'],
-        ['What can we enjoy on property now?', 'The pool and spa with waterfall features, a six-person sauna, the 158-inch outdoor media wall, pickleball and volleyball courts, a basketball hoop, fire pits, one outdoor kitchen, two indoor kitchens, and refreshed interiors are part of the current estate. The planned barn, cold plunge, hammocks, swings, outdoor shower, and expanded wellness courtyard are not yet guest amenities.'],
+        ['What can we enjoy on property now?', 'The pool and spa with waterfall features, a six-person sauna with a hammock lounge, fire pit and outdoor shower, the 158-inch outdoor media wall, pickleball and basketball courts, sand volleyball, a soccer field, putting green, giant chess, bocce, an outdoor bar, a game room, a bunk room with shuffleboard and arcade, one outdoor kitchen with pizza oven, two indoor kitchens, and refreshed interiors are all part of the current estate. The planned barn, cold plunge, and expanded wellness courtyard are not yet guest amenities.'],
         ['How do we check dates and book?', 'Select Check availability to see the estate’s Hostaway lodging calendar. Choose your dates and continue to Anneta Group’s checkout to review the guest count, final price, and policies. For events or custom arrangements, share your plans in the inquiry below; event approval is separate from lodging availability.'],
       ])}
       ${inquirySection('Private stay')}
@@ -315,8 +348,8 @@ function stayPage() {
 function weddingsPage() {
   return `
     <main id="main">
-      ${pageHero({image: weddingHeroConcept, alt:'Event styling concept of an intimate wedding dinner beside the pool at Sunset Club Ranch at blue hour', eyebrow:'Weddings & celebrations', title:'Gather beautifully.<br /><em>Stay completely.</em>', copy:'A private desert estate for wedding weekends, milestone birthdays, anniversaries, and the gatherings that deserve more than one night.', cta:'Inquire about your date', secondary:'Imagine the weekend', badge:'Event styling concept · shown for inspiration', variant:'event-concept', motion:'<canvas class="page-natural-motion" data-natural-motion="wedding-water" aria-hidden="true"></canvas>', effect:'<div class="wedding-petal-lights page-impact" aria-hidden="true"><span></span><i></i><b></b></div>'})}
-      <section class="intro split" id="story"><div class="intro__copy reveal"><p class="eyebrow">The occasion</p><h2>Not a ballroom.<br />A place that feels like yours.</h2><p class="lead">Celebrate under open sky, gather around the table, and let the weekend unfold without separating everyone at the end of the night.</p><p>From South Asian and Indian wedding weekends and bar or bat mitzvahs to birthdays, anniversaries, reunions, and family milestones, every thoughtful private celebration begins with a date-specific conversation with our team and your planner.</p><p class="fine-print">Under the current Indio STR ordinance, this parcel may host a gathering of up to 40 persons without a special-event permit. A gathering of 41 or more requires a special-event permit and City approval, alongside applicable insurance, parking, noise, availability, and property requirements.</p></div><figure class="editorial-image editorial-image--portrait reveal">${picture(airbnbArrivalAerial, 'Sunset Club Ranch arrival and five-acre grounds at dusk')}<figcaption>Five acres for a more personal kind of gathering</figcaption></figure></section>
+      ${pageHero({image: decLawnDinner, alt:'Long-table dinner on the great lawn at Sunset Club Ranch', eyebrow:'Weddings & celebrations', title:'Gather beautifully.<br /><em>Stay completely.</em>', copy:'A private desert estate for wedding weekends, milestone birthdays, anniversaries, and the gatherings that deserve more than one night.', cta:'Inquire about your date', secondary:'Imagine the weekend', badge:'Photograph · the great lawn', variant:'event-concept', motion:'<canvas class="page-natural-motion" data-natural-motion="wedding-water" aria-hidden="true"></canvas>', effect:'<div class="wedding-petal-lights page-impact" aria-hidden="true"><span></span><i></i><b></b></div>'})}
+      <section class="intro split" id="story"><div class="intro__copy reveal"><p class="eyebrow">The occasion</p><h2>Not a ballroom.<br />A place that feels like yours.</h2><p class="lead">Celebrate under open sky, gather around the table, and let the weekend unfold without separating everyone at the end of the night.</p><p>From South Asian and Indian wedding weekends and bar or bat mitzvahs to birthdays, anniversaries, reunions, and family milestones, every thoughtful private celebration begins with a date-specific conversation with our team and your planner.</p><p class="fine-print">Under the current Indio STR ordinance, this parcel may host a gathering of up to 40 persons without a special-event permit. A gathering of 41 or more requires a special-event permit and City approval, alongside applicable insurance, parking, noise, availability, and property requirements.</p></div><figure class="editorial-image editorial-image--portrait reveal">${picture(decChessNight, 'Giant lawn chess under string lights at Sunset Club Ranch')}<figcaption>Five acres for a more personal kind of gathering</figcaption></figure></section>
       <section class="chapter-section section-pad"><div class="chapter-grid">
         ${[
           ['01','Arrive','Settle into three private homes and give the gathering room to begin naturally.'],
@@ -327,7 +360,7 @@ function weddingsPage() {
       <section class="event-concepts" id="event-ideas">
         <div class="event-concepts__intro reveal"><p class="concept-badge">Estate views & event styling concepts</p><p class="eyebrow">Picture your people here</p><h2>Designed around<br />the way you gather.</h2><p>An authentic view of the estate alongside AI-assisted styling studies shows how real Sunset Club Ranch settings can hold different kinds of gatherings. Styling images are inspiration—not documentation of a past event or a promise of included decor, furniture, staffing, or services.</p></div>
         <div class="event-concepts__grid">
-          <figure class="reveal">${picture(airbnbArrivalAerial,'Sunset Club Ranch arrival and five-acre grounds at dusk')}<figcaption>Five-acre grounds · current Airbnb-gallery photograph</figcaption></figure>
+          <figure class="reveal">${picture(decAerialDusk,'Aerial view of the five-acre Sunset Club Ranch grounds at dusk')}<figcaption>Five-acre grounds · December 2026 photograph</figcaption></figure>
           <figure class="reveal">${picture('/media/event-concepts/poolside-cocktails-2026.webp','Event styling concept showing a cocktail gathering beside the Sunset Club Ranch pool')}<figcaption>Poolside cocktails · styling concept</figcaption></figure>
           <figure class="reveal">${picture('/media/event-concepts/evening-pool.webp','Event styling concept showing friends gathering around the real Sunset Club Ranch pool at blue hour')}<figcaption>Birthday weekend · styling concept</figcaption></figure>
         </div>
@@ -342,7 +375,7 @@ function weddingsPage() {
         </div>
         <p class="celebration-stories__note">These images are inspirational styling concepts, not records of past events or a promise of included decor, furniture, staffing, cultural services, or other vendor services. Every celebration begins with a date-specific inquiry and individual review.</p>
       </section>
-      <section class="full-bleed-statement">${picture(airbnbMediaWallNight, 'Outdoor media wall glowing at dusk at Sunset Club Ranch')}<div><p class="eyebrow eyebrow--light">By private inquiry</p><h2>Your date.<br />Your people.<br />Your version.</h2></div></section>
+      <section class="full-bleed-statement">${picture(decMovieTwilight, 'The 158-inch outdoor media wall at twilight at Sunset Club Ranch')}<div><p class="eyebrow eyebrow--light">By private inquiry</p><h2>Your date.<br />Your people.<br />Your version.</h2></div></section>
       ${planningAnswers('Planning a gathering', 'Weddings and celebrations in the Coachella Valley.', [
         ['Can guests stay at the estate?', 'Check availability to view lodging dates for the three-home, nine-bedroom estate. Before booking a wedding, birthday, anniversary, or other event weekend, use Plan your event to share your date and guest count. Open lodging dates do not confirm event approval, attendance, or event pricing.'],
         ['How is event attendance determined?', 'This five-acre parcel may host a gathering of up to 40 persons under the current STR ordinance without a special-event permit. For a gathering of 41 or more, share your date, expected attendance, and planner or vendor team so we can discuss the special-event permit process and City-approved capacity for your specific event.'],
@@ -355,7 +388,7 @@ function weddingsPage() {
 function corporatePage() {
   return `
     <main id="main">
-      ${pageHero({image: airbnbMediaWallNight, alt:'Outdoor media wall glowing at dusk at Sunset Club Ranch', eyebrow:'Corporate retreats', title:'Better ideas need<br /><em>better room.</em>', copy:'Trade the ballroom for five private acres, three homes, open-air conversations, and a setting built for teams to reconnect.', cta:'Plan a retreat', secondary:'See the format', variant:'retreat', effect:'<div class="corporate-horizon-lines page-impact" aria-hidden="true"><span></span><i></i></div><div class="corporate-shooting-stars page-impact" aria-hidden="true"><i></i><b></b><span></span></div>'})}
+      ${pageHero({image: decPergola, alt:'Covered pergola with long-table seating at dusk at Sunset Club Ranch', eyebrow:'Corporate retreats', title:'Better ideas need<br /><em>better room.</em>', copy:'Trade the ballroom for five private acres, three homes, open-air conversations, and a setting built for teams to reconnect.', cta:'Plan a retreat', secondary:'See the format', variant:'retreat', effect:'<div class="corporate-horizon-lines page-impact" aria-hidden="true"><span></span><i></i></div><div class="corporate-shooting-stars page-impact" aria-hidden="true"><i></i><b></b><span></span></div>'})}
       <section class="section-pad" id="story">${editorialHeader('A different off-site', 'Think clearly. Gather naturally.', 'Build a focused retreat around privacy, indoor-outdoor work sessions, shared meals, and time that does not feel scheduled down to the minute.')}
         <div class="feature-grid">
           ${[
@@ -367,11 +400,11 @@ function corporatePage() {
       </section>
       <section class="corporate-program">
         <div class="corporate-program__grid">
-          <figure class="corporate-program__image reveal">${picture('/media/event-concepts/tech-leadership-retreat-concept.webp', 'Technology leadership retreat styling concept in the Sunset Club Ranch dining room')}<figcaption>Leadership retreat · styling concept</figcaption></figure>
-          <div class="corporate-program__copy reveal"><p class="concept-badge">Retreat styling concept</p><p class="eyebrow">Bring the right people together</p><h2>Beyond the<br /><em>boardroom.</em></h2><p>Use the Ranch as a private, elevated setting for the work that benefits from clear heads, unhurried meals, and a little more space between conversations.</p><div class="corporate-program__types"><article><span>01</span><h3>Technology & leadership off-sites</h3><p>Strategy sessions, executive alignment, and team retreats with a more human rhythm.</p></article><article><span>02</span><h3>Creative & brand retreats</h3><p>Campaign conversations, creator weekends, and teams building their next idea together.</p></article><article><span>03</span><h3>Founder & client gatherings</h3><p>Private dinners, investor conversations, intimate launches, and relationship-led weekends.</p></article></div><p class="fine-print">The image above is a styling concept that uses the current kitchen and dining room; furniture, guests, and work setup are shown for inspiration only.</p></div>
+          <figure class="corporate-program__image reveal">${picture(decDiningScreen, 'Main House dining room with leather chairs and the media wall at Sunset Club Ranch')}<figcaption>Main House dining room · December 2026 photograph</figcaption></figure>
+          <div class="corporate-program__copy reveal"><p class="concept-badge">Current estate</p><p class="eyebrow">Bring the right people together</p><h2>Beyond the<br /><em>boardroom.</em></h2><p>Use the Ranch as a private, elevated setting for the work that benefits from clear heads, unhurried meals, and a little more space between conversations.</p><div class="corporate-program__types"><article><span>01</span><h3>Technology & leadership off-sites</h3><p>Strategy sessions, executive alignment, and team retreats with a more human rhythm.</p></article><article><span>02</span><h3>Creative & brand retreats</h3><p>Campaign conversations, creator weekends, and teams building their next idea together.</p></article><article><span>03</span><h3>Founder & client gatherings</h3><p>Private dinners, investor conversations, intimate launches, and relationship-led weekends.</p></article></div><p class="fine-print">The photograph above shows the current Main House dining room. Session setup, equipment and any vendor services are arranged individually for your retreat.</p></div>
         </div>
       </section>
-      <section class="work-play split split--dark"><figure class="editorial-image reveal">${picture(airbnbDiningRoom, 'Dining room for group meals and conversation at Sunset Club Ranch')}</figure><div class="intro__copy reveal"><p class="eyebrow eyebrow--light">Beyond the agenda</p><h2>Work that leaves room for the people doing it.</h2><p class="lead">Morning conversation. A long table. Time outside. A retreat should create momentum without recreating the office.</p></div></section>
+      <section class="work-play split split--dark"><figure class="editorial-image reveal">${picture(decDiningRoom, 'Main House dining room for group meals and conversation at Sunset Club Ranch')}</figure><div class="intro__copy reveal"><p class="eyebrow eyebrow--light">Beyond the agenda</p><h2>Work that leaves room for the people doing it.</h2><p class="lead">Morning conversation. A long table. Time outside. A retreat should create momentum without recreating the office.</p></div></section>
       ${planningAnswers('Corporate retreat planning', 'A private Indio estate for the team.', [
         ['Is overnight lodging available?', 'The estate has three homes and nine bedrooms. Share your dates and team size so we can review accommodations and the right use of the property.'],
         ['Can we plan outdoor sessions?', 'The property includes open lawns, shaded gathering areas, and indoor dining and living spaces. Tell us what your group needs and we’ll discuss the setup.'],
@@ -384,7 +417,7 @@ function corporatePage() {
 function festivalPage() {
   return `
     <main id="main" class="festival-page">
-      ${pageHero({image: airbnbPoolHero, alt:'Sunset Club Ranch resort pool deck with cabanas, coral parasols, and 158-inch outdoor media wall', eyebrow:'Festival weekends · 2027', title:'The desert is calling.<br /><em>Keep the whole place.</em>', copy:'Reserve the private five-acre estate as your festival-weekend stay—room for the group, poolside recovery, and a calmer place to come home to after the desert energy.', cta:'Ask about a weekend', secondary:'Choose your weekend', secondaryHref:'#weekends', badge:'Coachella Weekend One · Weekend Two · Stagecoach', variant:'festival', motion:'<canvas class="page-natural-motion" data-natural-motion="pool-water" aria-hidden="true"></canvas>', effect:'<div class="festival-sunburst" aria-hidden="true"><span></span><i></i></div>'})}
+      ${pageHero({image: decPoolDusk, alt:'Sunset Club Ranch pool and spa at dusk', eyebrow:'Festival weekends · 2027', title:'The desert is calling.<br /><em>Keep the whole place.</em>', copy:'Reserve the private five-acre estate as your festival-weekend stay—room for the group, poolside recovery, and a calmer place to come home to after the desert energy.', cta:'Ask about a weekend', secondary:'Choose your weekend', secondaryHref:'#weekends', badge:'Coachella Weekend One · Weekend Two · Stagecoach', variant:'festival', motion:'<canvas class="page-natural-motion" data-natural-motion="pool-water" aria-hidden="true"></canvas>', effect:'<div class="festival-sunburst" aria-hidden="true"><span></span><i></i></div>'})}
       <section class="festival-weekends section-pad" id="weekends">
         ${editorialHeader('Choose your weekend', 'Three weekends. One private basecamp.', 'Whether your people are headed to Coachella Weekend One, Coachella Weekend Two, or Stagecoach, begin with your dates and group priorities. We will reply with current availability and the right next step.')}
         <div class="festival-weekends__grid">
@@ -396,7 +429,7 @@ function festivalPage() {
         </div>
       </section>
       <section class="festival-stay-choice"><div class="festival-stay-choice__inner reveal"><p class="eyebrow eyebrow--light">Your stay, your call</p><h2>A festival stay<br /><em>without a program.</em></h2><div><p>Festival Weekends are regular private stays at Sunset Club Ranch during Coachella and Stagecoach. Reserve the estate, enjoy the pool, sauna, media wall, and five private acres, then make the weekend entirely your own.</p><p>If you want more, <a href="/after-dark.html">After Dark</a> is an optional, custom-designed festival experience. It is never required for a festival-weekend stay.</p></div></div></section>
-      <section class="split split--dark festival-rhythm"><figure class="editorial-image reveal">${picture(installedSauna, 'Installed six-person sauna at Sunset Club Ranch')}</figure><div class="intro__copy reveal"><p class="status-badge">Available now</p><p class="eyebrow eyebrow--light">Recovery, your way</p><h2>Festival energy.<br />A real reset.</h2><p class="lead">Start slowly. Come home to water, a hot sauna, long tables, open sky, and space that belongs only to your group.</p><p class="fine-print fine-print--light">The sauna is available now. Cold plunge, hammocks, swings, and the expanded wellness courtyard are planned additions and are not yet guest amenities.</p></div></section>
+      <section class="split split--dark festival-rhythm"><figure class="editorial-image reveal">${picture(decWellnessSpa, 'Wellness corner with the six-person sauna, hammock lounge, fire pit and outdoor shower at Sunset Club Ranch')}</figure><div class="intro__copy reveal"><p class="status-badge">Available now</p><p class="eyebrow eyebrow--light">Recovery, your way</p><h2>Festival energy.<br />A real reset.</h2><p class="lead">Start slowly. Come home to water, a hot sauna, a hammock under the trees, open sky, and space that belongs only to your group.</p><p class="fine-print fine-print--light">The sauna, hammock lounge, outdoor shower and fire pit are available now. The cold plunge and expanded wellness courtyard are planned additions and are not yet guest amenities.</p></div></section>
       ${planningAnswers('Festival-weekend planning', 'The details begin with your dates.', [
         ['How do festival weekends work?', 'Festival Weekends are private stays at the Ranch during Coachella and Stagecoach. Select Check availability to see lodging dates, then continue to Anneta Group’s checkout to review the guest count, price, and stay rules. Use Customize your stay for questions or optional arrangements.'],
         ['Are tickets, transportation, or a package included?', 'No. Festival tickets, transportation, venue access, partners, special services, and After Dark programming are not included with a regular festival-weekend stay. Any optional arrangements are discussed individually and confirmed in writing.'],
@@ -409,7 +442,7 @@ function festivalPage() {
 function directBookingPage() {
   return `
     <main id="main">
-      ${pageHero({image: airbnbPoolHero, alt:'Sunset Club Ranch resort pool deck with cabanas, coral parasols, and 158-inch outdoor media wall', eyebrow:'Direct booking · private estate stay', title:'The whole estate.<br /><em>Your desert weekend.</em>', copy:'Choose your dates and continue to Anneta Group’s booking checkout for a private stay at Sunset Club Ranch in Indio.', cta:'Check availability', ctaHref:'#availability', secondary:'Explore the estate', secondaryHref:'#direct-stay', badge:'Five private acres · three homes · nine bedrooms', variant:'festival', motion:'<canvas class="page-natural-motion" data-natural-motion="pool-water" aria-hidden="true"></canvas>', effect:'<div class="festival-sunburst" aria-hidden="true"><span></span><i></i></div>'})}
+      ${pageHero({image: decAerialDusk, alt:'Aerial view of the five-acre Sunset Club Ranch estate at dusk', eyebrow:'Direct booking · private estate stay', title:'The whole estate.<br /><em>Your desert weekend.</em>', copy:'Choose your dates and continue to Anneta Group’s booking checkout for a private stay at Sunset Club Ranch in Indio.', cta:'Check availability', ctaHref:'#availability', secondary:'Explore the estate', secondaryHref:'#direct-stay', badge:'Five private acres · three homes · nine bedrooms', variant:'festival', motion:'<canvas class="page-natural-motion" data-natural-motion="pool-water" aria-hidden="true"></canvas>', effect:'<div class="festival-sunburst" aria-hidden="true"><span></span><i></i></div>'})}
       ${bookingSection()}
       <section class="booking-chooser" id="direct-stay">
         <div class="booking-chooser__intro reveal"><p class="eyebrow">A direct stay</p><h2>Simple to begin.<br />Personal from there.</h2><p>Check your dates in the calendar, review the booking details with Anneta Group, and contact the team if your stay needs something extra.</p></div>
@@ -421,7 +454,7 @@ function directBookingPage() {
       </section>
       <section class="intro split" id="story">
         <div class="intro__copy reveal"><p class="eyebrow">Why the Ranch</p><h2>Space for the group.<br />Room for the moment.</h2><p class="lead">Sunset Club Ranch brings three homes together across five private acres in Indio. Pool and spa time, the 158-inch outdoor media wall, pickleball and sand volleyball, open-air cooking, fire pits, and the installed six-person sauna create a complete private-estate stay without spreading your group across separate addresses.</p><a class="text-link" href="/stay.html">Explore the stay <span aria-hidden="true">→</span></a></div>
-        <figure class="editorial-image editorial-image--portrait reveal">${picture(airbnbArrivalAerial, 'Five-acre Sunset Club Ranch estate at dusk in Indio, California')}<figcaption>Private estate stay · Indio, California</figcaption></figure>
+        <figure class="editorial-image editorial-image--portrait reveal">${picture(decAerialProperty, 'Aerial view of the Sunset Club Ranch estate with the pool, courts and great lawn')}<figcaption>Private estate stay · Indio, California</figcaption></figure>
       </section>
       ${planningAnswers('Direct stay questions', 'Everything starts with an honest availability check.', [
         ['How do I book dates directly?', 'Choose your check-in and check-out dates in the calendar above, then select Book now to continue to Anneta Group’s booking checkout. Review the guest count, final price, and policies there. Selecting dates alone is not a confirmed reservation.'],
@@ -429,7 +462,7 @@ function directBookingPage() {
         ['Can we stay for Coachella or Stagecoach?', 'Check your preferred festival dates in the booking calendar, or contact the team if you need help with a custom stay. Explore Festival Weekends or After Dark for planning ideas. Tickets, transportation, and programming are not included unless individually confirmed.'],
         ['What about a wedding, celebration, or retreat?', 'You can check lodging dates here for wedding weekends, birthdays, anniversaries, and retreats. Before booking for an event, share the date, expected attendance, and plans on the dedicated event or retreat page. Open lodging dates do not confirm event approval, event pricing, or planning requirements.'],
       ])}
-      <section class="split split--dark"><figure class="editorial-image reveal">${picture(airbnbOutdoorKitchen, 'Open-air outdoor kitchen and pizza oven at Sunset Club Ranch')}</figure><div class="intro__copy reveal"><p class="eyebrow eyebrow--light">Made for more than sleeping</p><h2>The stay is<br />the destination.</h2><p class="lead">Whether it’s a family escape, a friends’ weekend, a team reset, or a festival return, a private estate gives every part of the group room to settle in and come together.</p><div class="hero-actions"><a class="button" href="/festival-weekends.html">Explore festival stays</a><a class="text-link text-link--light" href="/weddings.html">Plan a celebration <span aria-hidden="true">→</span></a></div></div></section>
+      <section class="split split--dark"><figure class="editorial-image reveal">${picture(decOutdoorKitchen, 'Open-air outdoor kitchen with grills and pizza oven at Sunset Club Ranch')}</figure><div class="intro__copy reveal"><p class="eyebrow eyebrow--light">Made for more than sleeping</p><h2>The stay is<br />the destination.</h2><p class="lead">Whether it’s a family escape, a friends’ weekend, a team reset, or a festival return, a private estate gives every part of the group room to settle in and come together.</p><div class="hero-actions"><a class="button" href="/festival-weekends.html">Explore festival stays</a><a class="text-link text-link--light" href="/weddings.html">Plan a celebration <span aria-hidden="true">→</span></a></div></div></section>
       ${inquirySection('Private stay')}
     </main>`
 }
@@ -438,7 +471,7 @@ function afterDarkPage() {
   return `
     <main id="main" class="night-page">
       <div class="after-dark-fireworks" data-after-dark-fireworks aria-hidden="true"><video muted playsinline preload="auto" data-after-dark-fireworks-video><source src="/media/video/after-dark-fireworks-display.mp4" type="video/mp4" /></video></div>
-      ${pageHero({image: airbnbMediaWallNight, alt:'Outdoor media wall glowing at dusk at Sunset Club Ranch', eyebrow:'A custom festival-week experience', title:'After Dark<br /><em>made for your group.</em>', copy:'A private desert weekend shaped around your group: pool days, the 158-inch outdoor screen, recovery time, and the kind of return from the grounds that feels like part of the plan.', cta:'Build your weekend', secondary:'See the experience', badge:'Coachella weekends · Stagecoach · tailored by inquiry', variant:'night'})}
+      ${pageHero({image: decMovieNight, alt:'Outdoor movie night by the pool at Sunset Club Ranch', eyebrow:'A custom festival-week experience', title:'After Dark<br /><em>made for your group.</em>', copy:'A private desert weekend shaped around your group: pool days, the 158-inch outdoor screen, recovery time, and the kind of return from the grounds that feels like part of the plan.', cta:'Build your weekend', secondary:'See the experience', badge:'Coachella weekends · Stagecoach · tailored by inquiry', variant:'night'})}
       <section class="festival-calendar" aria-label="Suggested 2027 Coachella and Stagecoach stay windows" data-firework-scene="festival-calendar">
         <div class="festival-calendar__inner">
           <div class="festival-calendar__heading reveal"><p class="eyebrow eyebrow--light">The 2027 spring run</p><h2>Three long stays.<br /><em>One exceptional reset.</em></h2><p>Don’t rush home after the final set. Build in the pool day, the long brunch, and the extra night that turns a festival weekend into a real desert escape.</p></div>
@@ -461,7 +494,7 @@ function afterDarkPage() {
         </div>
         <div class="disclosure disclosure--dark reveal"><strong>Every weekend is date-specific.</strong><p>Program details, access, partners, inclusions, pricing, and availability are confirmed only through an individual inquiry. Joining the inquiry list does not guarantee a reservation or any specific service.</p></div>
       </section>
-      <section class="full-bleed-statement full-bleed-statement--night" data-firework-scene="basecamp">${picture(airbnbMiniGolfDusk, 'Palm-lined mini-golf lawn at sunset at Sunset Club Ranch')}<div><p class="eyebrow eyebrow--light">Coachella · Stagecoach · 2027</p><h2>A very different<br />festival basecamp.</h2></div></section>
+      <section class="full-bleed-statement full-bleed-statement--night" data-firework-scene="basecamp">${picture(decBocceNight, 'Bocce court and palapa bar under string lights at night at Sunset Club Ranch')}<div><p class="eyebrow eyebrow--light">Coachella · Stagecoach · 2027</p><h2>A very different<br />festival basecamp.</h2></div></section>
       ${inquirySection('After Dark 2027')}
     </main>`
 }
@@ -475,22 +508,22 @@ function visionPage() {
   ]
   return `
     <main id="main">
-      ${pageHero({image:installedSauna, alt:'Installed six-person sauna at Sunset Club Ranch', eyebrow:'Wellness, now', title:'A reset has<br /><em>already arrived.</em>', copy:'The six-person sauna is installed and available today. The wider wellness courtyard evolves next—with every future element clearly labeled as it takes shape.', cta:'Ask about a stay', secondary:'See what is planned', badge:'Six-person sauna · available now', variant:'future', effect:'<div class="vision-sauna-steam page-impact" aria-hidden="true"><span></span><i></i><b></b></div>'})}
+      ${pageHero({image:installedSauna, alt:'Wellness corner with the six-person sauna, hammock lounge, fire pit and outdoor shower at Sunset Club Ranch', eyebrow:'Wellness, now', title:'A reset has<br /><em>already arrived.</em>', copy:'The six-person sauna, hammock lounge, fire pit and outdoor shower are installed and available today. The wider wellness courtyard evolves next—with every future element clearly labeled as it takes shape.', cta:'Ask about a stay', secondary:'See what is planned', badge:'Sauna & hammock lounge · available now', variant:'future', effect:'<div class="vision-sauna-steam page-impact" aria-hidden="true"><span></span><i></i><b></b></div>'})}
       <section class="vision-principles section-pad" id="story">
-        ${editorialHeader('Vision 2027', 'Show the future. Label it honestly.', 'The current sauna is real and ready to use. The visualizations below express future design intent—not current amenities. Timelines, scope, finishes, and availability may change as planning and construction progress.')}
-        <div class="vision-timeline"><article class="reveal"><span>Available now</span><h3>Six-person sauna</h3><p>The sauna is installed on the estate today, alongside the pool, spa, outdoor living, lawns, games, and a growing art collection.</p></article><article class="reveal"><span>Wellness plans</span><h3>Courtyard expansion</h3><p>A cold plunge, outdoor shower, hammocks, swings, planted courtyard, and related wellness infrastructure are still under development and are not yet guest amenities.</p></article><article class="reveal"><span>Planned 2027</span><h3>The Barn</h3><p>A reimagining of the existing approximately 2,500-square-foot structure, with an early plan that may include added bedrooms, bathrooms, flexible gathering space, fitness, and play.</p></article></div>
+        ${editorialHeader('Vision 2027', 'Show the future. Label it honestly.', 'The current wellness corner is real and ready to use. The visualizations below express future design intent—not current amenities. Timelines, scope, finishes, and availability may change as planning and construction progress.')}
+        <div class="vision-timeline"><article class="reveal"><span>Available now</span><h3>Sauna &amp; hammock lounge</h3><p>The six-person sauna, hammock lounge, fire pit and outdoor shower are installed on the estate today, alongside the pool, spa, outdoor living, lawns, games, and a growing art collection.</p></article><article class="reveal"><span>Wellness plans</span><h3>Courtyard expansion</h3><p>A cold plunge, planted courtyard, shade and related wellness infrastructure are still under development and are not yet guest amenities.</p></article><article class="reveal"><span>Planned 2027</span><h3>The Barn</h3><p>A reimagining of the existing approximately 2,500-square-foot structure, with an early plan that may include added bedrooms, bathrooms, flexible gathering space, fitness, and play.</p></article></div>
       </section>
-      <section class="underway-section" id="sauna-now"><div class="underway-section__copy reveal"><p class="concept-badge">Available now</p><p class="eyebrow eyebrow--light">The wellness reset</p><h2>Heat. Stillness.<br />Desert air.</h2><p>The real sauna brings a quieter counterpoint to pool days, outdoor games, and long evenings with the group. It currently sits in a simple concrete-paver setting as the wider wellness courtyard takes shape.</p><p class="fine-print fine-print--light">Current photography of the installed six-person sauna at Sunset Club Ranch.</p></div><div class="underway-section__media underway-section__media--single reveal"><figure>${picture(installedSauna, 'Installed six-person sauna at Sunset Club Ranch')}<figcaption>Six-person sauna · current photograph</figcaption></figure></div></section>
-      <section class="future-medspa-direction"><div class="future-medspa-direction__copy reveal"><p class="concept-badge concept-badge--light">Design direction · target 2027</p><p class="eyebrow eyebrow--light">The Med Spa courtyard</p><h2>The sauna, with<br /><em>its future setting.</em></h2><p>The six-person sauna is already installed. This is the future courtyard direction around it: a cold plunge, outdoor shower, hammocks, shaded recovery space, planted desert garden, and room to linger after the heat.</p><p class="fine-print fine-print--light">Concept visualization for future planning only. The cold plunge, hammocks, outdoor shower, shade structure, landscaping, and recovery furnishings shown are not current guest amenities and may change before completion.</p></div><figure class="future-medspa-direction__image reveal">${picture('/media/vision-2027/med-spa-courtyard-direction.webp', 'Concept visualization of a future Sunset Club Ranch Med Spa courtyard with the installed sauna, cold plunge, hammocks, shower, and shaded recovery space')}<figcaption>Med Spa courtyard · future design direction</figcaption></figure></section>
+      <section class="underway-section" id="sauna-now"><div class="underway-section__copy reveal"><p class="concept-badge">Available now</p><p class="eyebrow eyebrow--light">The wellness reset</p><h2>Heat. Stillness.<br />Desert air.</h2><p>The real sauna and hammock lounge bring a quieter counterpoint to pool days, outdoor games, and long evenings with the group, with a fire pit for cool desert nights and an outdoor shower beside them.</p><p class="fine-print fine-print--light">Current December 2026 photograph of the wellness corner at Sunset Club Ranch.</p></div><div class="underway-section__media underway-section__media--single reveal"><figure>${picture(installedSauna, 'Wellness corner with the six-person sauna, hammock lounge, fire pit and outdoor shower at Sunset Club Ranch')}<figcaption>Sauna, hammock lounge, fire pit &amp; outdoor shower · current photograph</figcaption></figure></div></section>
+      <section class="future-medspa-direction"><div class="future-medspa-direction__copy reveal"><p class="concept-badge concept-badge--light">Design direction · target 2027</p><p class="eyebrow eyebrow--light">The Med Spa courtyard</p><h2>The wellness corner,<br /><em>with its next chapter.</em></h2><p>The sauna, hammock lounge, fire pit and outdoor shower are already installed. This is the future courtyard direction around them: a cold plunge, shaded recovery space, planted desert garden, and room to linger after the heat.</p><p class="fine-print fine-print--light">Concept visualization for future planning only. The cold plunge, expanded shade structure, landscaping, and recovery furnishings shown are not current guest amenities and may change before completion.</p></div><figure class="future-medspa-direction__image reveal">${picture('/media/vision-2027/med-spa-courtyard-direction.webp', 'Concept visualization of a future Sunset Club Ranch Med Spa courtyard with the installed sauna, cold plunge, hammocks, shower, and shaded recovery space')}<figcaption>Med Spa courtyard · future design direction</figcaption></figure></section>
       <section class="concept-film">
-        <div class="concept-film__copy reveal"><p class="eyebrow eyebrow--light">The wellness courtyard</p><h2>What comes<br />next.</h2><p>Start with the real installed sauna, then see the direction taking shape around it: a planted outdoor retreat with a proposed cold plunge and related wellness features.</p></div>
-        <div class="concept-film__media reveal"><video controls playsinline preload="metadata" poster="${installedSauna}" aria-label="Eight-second visual transition from the installed Sunset Club Ranch sauna to the future Med Spa courtyard direction"><source src="/media/video/wellness-sauna-to-courtyard-2027.mp4" type="video/mp4" /></video><p>The film begins with the current, installed sauna and ends in a conceptual visualization of its future setting. The cold plunge, outdoor shower, hammocks, swings, courtyard, and related infrastructure shown after the transition are future plans—not current guest amenities.</p></div>
+        <div class="concept-film__copy reveal"><p class="eyebrow eyebrow--light">The wellness courtyard</p><h2>What comes<br />next.</h2><p>Start with the real installed sauna and hammock lounge, then see the direction taking shape around them: a planted outdoor retreat with a proposed cold plunge and related wellness features.</p></div>
+        <div class="concept-film__media reveal"><video controls playsinline preload="metadata" poster="${installedSauna}" aria-label="Eight-second visual transition from the installed Sunset Club Ranch sauna to the future Med Spa courtyard direction"><source src="/media/video/wellness-sauna-to-courtyard-2027.mp4" type="video/mp4" /></video><p>The film begins with the current, installed sauna and ends in a conceptual visualization of its future setting. The cold plunge, expanded shade, planted courtyard, and related infrastructure shown after the transition are future plans—not current guest amenities.</p></div>
       </section>
       <section class="section-pad">
         ${editorialHeader('The Barn', 'A flagship gathering space in the making.', 'The existing barn is the starting point. The design is under development, with a planned expansion focused on flexible gathering, overnight comfort, fitness, and play.')}
         <div class="concept-grid">${concepts.map(([src,alt],i)=>`<figure class="concept-card reveal"><div class="concept-badge">Concept rendering</div>${picture(src,alt)}<figcaption>${['Exterior arrival study','Flexible gathering room','Fitness and games study','Additional bedroom study'][i]}</figcaption></figure>`).join('')}</div>
       </section>
-      <section class="concept-disclosure"><div><p class="eyebrow">Planning note</p><h2>Nothing here is pretending to be finished.</h2></div><p>The six-person sauna is installed and available now. The cold plunge, hammocks, swings, outdoor shower, courtyard, barn scope, timelines, and availability remain future plans and may change. Visualizations on this page are not photographs of future completed amenities.</p></section>
+      <section class="concept-disclosure"><div><p class="eyebrow">Planning note</p><h2>Nothing here is pretending to be finished.</h2></div><p>The six-person sauna, hammock lounge, fire pit, outdoor shower and restroom are installed and available now. The cold plunge, expanded courtyard, barn scope, timelines, and availability remain future plans and may change. Visualizations on this page are not photographs of future completed amenities.</p></section>
       ${inquirySection('Vision 2027 updates')}
     </main>`
 }
@@ -550,7 +583,7 @@ const renderers = {
 const page = document.body.dataset.page || 'home'
 document.body.classList.add('brand-refresh')
 const app = document.querySelector('#app')
-app.innerHTML = `${header()}${(renderers[page] || homePage)()}${footer()}${mascotLayer(page)}<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Estate photograph" aria-hidden="true"><button type="button" aria-label="Close image">Close</button><img src="" alt="" /></div>`
+app.innerHTML = `${header()}${(renderers[page] || homePage)()}${footer()}${mascotLayer(page)}<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Estate photograph" aria-hidden="true"><button type="button" aria-label="Close image">Close</button><img alt="" /></div>`
 initEstateOverview()
 initBookingCalendar()
 if (page === 'home') initHopsWelcome()

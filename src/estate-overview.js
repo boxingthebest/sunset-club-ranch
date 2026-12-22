@@ -1,9 +1,10 @@
 import './estate-overview.css';
 
-const PREVIEW_IMAGE = '/media/estate-overview/sunset-club-ranch-aerial-overview-guest-houses.webp';
-const FULL_IMAGE = 'https://files.manuscdn.com/user_upload_by_module/session_file/106775517/XGSKPHRbsbYiloVy.jpg';
-const CAPTION = 'Illustrative estate overview—includes planned wellness and soccer upgrades.';
-const DISCLOSURE = 'Photo-based visualization, not a current drone photograph or a surveyed map. Confirm current amenity availability with the host.';
+// December 2026 owner-supplied aerial photograph with amenity labels.
+const PREVIEW_IMAGE = '/media/estate-overview/sunset-club-ranch-aerial-view-20261222.webp';
+const FULL_IMAGE = '/media/estate-overview/sunset-club-ranch-aerial-view-20261222-full.jpg';
+const CAPTION = 'Labeled aerial photograph of Sunset Club Ranch · December 2026.';
+const DISCLOSURE = 'Current aerial photograph with amenity labels; not a surveyed map. Confirm current amenity availability with the host.';
 const initialized = new WeakSet();
 const scrollLocks = new WeakMap();
 let instance = 0;
@@ -15,7 +16,7 @@ export function estateOverview({ guest = false, compact = false } = {}) {
   const copy = guest
     ? 'A little orientation for your stay. Find room to play, unwind and gather.'
     : compact
-      ? 'Main House, two guest houses and room to gather. Explore the illustrated ranch overview.'
+      ? 'Main House, two guest houses and room to gather. Explore the ranch from above.'
       : 'A main residence, two guest houses and open-air gathering spaces. Get a feel for the ranch before you arrive.';
 
   return `
@@ -32,9 +33,9 @@ export function estateOverview({ guest = false, compact = false } = {}) {
 
         <div class="eo-layout">
           <figure class="eo-map">
-            <button class="eo-map-trigger" type="button" data-eo-open aria-haspopup="dialog" aria-controls="${id}-dialog" aria-label="Enlarge the illustrated estate overview" aria-describedby="${id}-caption ${id}-tip">
+            <button class="eo-map-trigger" type="button" data-eo-open aria-haspopup="dialog" aria-controls="${id}-dialog" aria-label="Enlarge the labeled aerial photograph of the estate" aria-describedby="${id}-caption ${id}-tip">
               <picture class="eo-picture">
-                <img class="eo-preview" src="${PREVIEW_IMAGE}" width="1536" height="1024" loading="lazy" decoding="async" alt="Photo-based illustrated overview of Sunset Club Ranch, showing guest houses, recreation areas and planned amenities. See the availability notes below." />
+                <img class="eo-preview" src="${PREVIEW_IMAGE}" width="1536" height="1024" loading="lazy" decoding="async" alt="Aerial photograph of Sunset Club Ranch labeled with the great lawn, putting green, pool and spa, outdoor kitchen, pickleball and hoop, sand volleyball, barn, wellness spa and guest houses." />
               </picture>
               <span class="eo-enlarge" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 3H3v6M15 3h6v6M3 15v6h6M21 15v6h-6" /></svg>Enlarge overview</span>
             </button>
@@ -67,8 +68,8 @@ export function estateOverview({ guest = false, compact = false } = {}) {
         </div>
 
         <div class="eo-availability" aria-label="Current and planned amenities">
-          <p class="eo-status"><strong>Available now:</strong> pool &amp; spa, sauna, outdoor kitchen, pickleball, sand volleyball, basketball, putting green and existing fire pits.</p>
-          <p class="eo-status eo-status--planned"><strong>In development:</strong> expanded wellness courtyard with cold plunge, hammocks, Bali shower and courtyard fire pit; nighttime soccer field.</p>
+          <p class="eo-status"><strong>Available now:</strong> pool &amp; spa, sauna, hammock lounge, outdoor shower &amp; fire pit, soccer field, outdoor kitchen, outdoor bar, pickleball, sand volleyball, basketball, putting green, bocce and giant chess.</p>
+          <p class="eo-status eo-status--planned"><strong>In development:</strong> expanded wellness courtyard with cold plunge and planted garden; barn gathering space.</p>
         </div>
       </div>
 
@@ -86,7 +87,7 @@ export function estateOverview({ guest = false, compact = false } = {}) {
         </div>
         <div class="eo-viewport" data-eo-viewport tabindex="0" role="region" aria-label="Scrollable estate overview image. Use the zoom controls to enlarge, then scroll to explore.">
           <div class="eo-image-stage" data-eo-stage>
-            <img class="eo-full-image" data-eo-full-image data-src="${FULL_IMAGE}" width="2304" height="1536" decoding="async" alt="Full-size illustrative estate overview of Sunset Club Ranch, including planned wellness and soccer upgrades." />
+            <img class="eo-full-image" data-eo-full-image data-src="${FULL_IMAGE}" width="2304" height="1536" decoding="async" alt="Full-size labeled aerial photograph of Sunset Club Ranch, December 2026." />
           </div>
         </div>
         <footer class="eo-dialog-footer">
