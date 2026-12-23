@@ -33,6 +33,7 @@ const experiences = {
 
 export function initBrandRefresh() {
   initHeroFilm()
+  initFlagshipFilm()
   initPropertySnippets()
   const tabs = [...document.querySelectorAll('[data-mood]')]
   const panel = document.querySelector('#mood-panel')
@@ -186,4 +187,28 @@ function initHeroFilm() {
     if (motion.matches && !explicitPlayback) { wantsPlayback = false; pause(); scene.classList.remove('is-film-ready') }
   })
   window.addEventListener('pagehide', () => { pause(); observer.disconnect(); document.removeEventListener('visibilitychange', reconcile) }, { once: true })
+}
+
+function initFlagshipFilm() {
+  const figure = document.querySelector('[data-flagship]')
+  if (!figure) return
+  const video = figure.querySelector('[data-flagship-video]')
+  const poster = figure.querySelector('.club-flagship__poster')
+  if (!video || !poster) return
+  const players = [...document.querySelectorAll('[data-flagship-play]')]
+  function start() {
+    figure.classList.add('is-playing')
+    const p = video.play()
+    if (p && p.catch) p.catch(() => { figure.classList.remove('is-playing'); video.controls = true })
+    if (window.innerWidth < 700 && video.requestFullscreen && !document.fullscreenElement) {
+      video.requestFullscreen().catch(() => {})
+    }
+  }
+  players.forEach(button => button.addEventListener('click', start))
+  video.addEventListener('ended', () => { figure.classList.remove('is-playing'); poster.focus({ preventScroll: true }) })
+  // Pause the film if it scrolls out of view.
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting && !video.paused) video.pause()
+  }, { threshold: 0 })
+  observer.observe(figure)
 }

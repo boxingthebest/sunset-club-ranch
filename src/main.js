@@ -112,7 +112,7 @@ function footer() {
           <a href="mailto:${GUEST_CONTACT.email}">${GUEST_CONTACT.email}</a>
           <p class="footer-title">Events & custom inquiries</p>
           <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>
-          <a href="https://instagram.com/sunsetclubranch" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="/#film">Watch the film</a><a href="https://instagram.com/sunsetclubranch" target="_blank" rel="noopener noreferrer">Instagram</a>
         </div>
       </div>
       <div class="footer-base"><span>© 2026 Sunset Club Ranch</span><span>Indio · Coachella Valley · California</span></div>

@@ -23,12 +23,39 @@ export function creatorHome({ picture, estateOverview, hopsWelcome }) {
       </div>
       <div class="club-hero__foot club-container">
         <button class="club-film-control" data-hero-film-control type="button" aria-pressed="false">Play ranch film</button>
+        <a class="club-film-control club-film-control--flagship" href="#film">Watch the flagship film <span aria-hidden="true">▶</span></a>
         <span class="club-photo-credit">Day-to-night edit · December 2026 ranch photographs</span>
       </div>
     </section>
 
     <section class="club-ticker" aria-label="Estate highlights">
       <div class="club-ticker__track"><span>Pool days</span><b aria-hidden="true">✳</b><span>Ranch nights</span><b aria-hidden="true">✳</b><span>Five private acres</span><b aria-hidden="true">✳</b><span>Your people</span><b aria-hidden="true">✳</b><span>Zero shared spaces</span><b aria-hidden="true">✳</b></div>
+    </section>
+
+    <section class="club-flagship" id="film" aria-labelledby="flagship-title">
+      <div class="club-container club-flagship__inner">
+        <div class="club-flagship__copy reveal">
+          <p class="club-flagship__kicker">The flagship film · 1:29 · with sound</p>
+          <h2 id="flagship-title">Five acres. Three homes.<br /><em>One private estate.</em></h2>
+          <p>Pool and spa, courts and soccer, the outdoor kitchen and bar, ranch nights after dark, and every room your group will call home—filmed at Sunset Club Ranch.</p>
+          <div class="club-flagship__actions">
+            <button class="button button--sunset" type="button" data-flagship-play>Play the film <span aria-hidden="true">▶</span></button>
+            <a class="club-inline-link" href="/book-direct.html#availability">Check availability ${arrow}</a>
+          </div>
+          <ol class="club-flagship__chapters" aria-label="What you'll see">
+            <li>Arrival &amp; the estate</li><li>Pool, courts &amp; lawn games</li><li>Kitchen, bar &amp; al fresco dining</li><li>Ranch nights</li><li>The homes</li>
+          </ol>
+        </div>
+        <figure class="club-flagship__media reveal" data-flagship>
+          <button class="club-flagship__poster" type="button" data-flagship-play aria-label="Play the Sunset Club Ranch flagship film, 1 minute 29 seconds, with sound">
+            <img src="/media/video/sunset-club-ranch-flagship-poster.webp" alt="Aerial view of the Sunset Club Ranch estate at sunset with the words The entire estate. Just yours." width="1600" height="900" loading="lazy" decoding="async" />
+            <span class="club-flagship__play" aria-hidden="true"></span>
+            <span class="club-flagship__badge">1:29 · Sound on</span>
+          </button>
+          <video class="club-flagship__video" data-flagship-video src="/media/video/sunset-club-ranch-flagship-film.mp4" poster="/media/video/sunset-club-ranch-flagship-poster.webp" controls playsinline preload="none" width="1280" height="720" aria-label="Sunset Club Ranch flagship promotional film"></video>
+          <figcaption>Private &amp; gated estate stay · Indio, California</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="club-homes club-container" id="story" aria-labelledby="homes-heading">
