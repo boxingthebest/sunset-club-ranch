@@ -32,7 +32,6 @@ const experiences = {
 }
 
 export function initBrandRefresh() {
-  initHeroFilm()
   initFlagshipFilm()
   initPropertySnippets()
   const tabs = [...document.querySelectorAll('[data-mood]')]
@@ -123,92 +122,28 @@ export function initBrandRefresh() {
   })
 }
 
-function initHeroFilm() {
-  const video = document.querySelector('[data-club-hero-film]')
-  const control = document.querySelector('[data-hero-film-control]')
-  const scene = video?.closest('.club-hero__visual')
-  if (!video || !control || !scene) return
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-  const connection = navigator.connection
-  let inView = false
-  let wantsPlayback = !motion.matches && !connection?.saveData
-  let explicitPlayback = false
-  let failed = false
-  let request = 0
-  video.muted = true
-  video.defaultMuted = true
-
-  function pause() {
-    request += 1
-    video.pause()
-    control.textContent = 'Play ranch film'
-    control.setAttribute('aria-pressed', 'false')
-  }
-  async function play() {
-    if (!inView || document.hidden || !wantsPlayback || failed) return
-    if (!explicitPlayback && (motion.matches || connection?.saveData)) return
-    if (!video.getAttribute('src')) video.src = video.dataset.src
-    const current = ++request
-    try {
-      await video.play()
-      if (current !== request || !inView || document.hidden || !wantsPlayback) return
-      scene.classList.add('is-film-ready')
-      control.textContent = 'Pause ranch film'
-      control.setAttribute('aria-pressed', 'true')
-    } catch {
-      if (current !== request) return
-      wantsPlayback = false
-      control.textContent = 'Play ranch film'
-      control.setAttribute('aria-pressed', 'false')
-    }
-  }
-  function reconcile() {
-    if (inView && !document.hidden && wantsPlayback) play()
-    else pause()
-  }
-  control.addEventListener('click', () => {
-    if (!video.paused) { wantsPlayback = false; pause() }
-    else { explicitPlayback = true; wantsPlayback = true; play() }
-  })
-  video.addEventListener('error', () => {
-    failed = true
-    wantsPlayback = false
-    pause()
-    scene.classList.remove('is-film-ready')
-    control.hidden = true
-  })
-  const observer = new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting && entry.intersectionRatio >= .2
-    reconcile()
-  }, { threshold: [0,.2] })
-  observer.observe(scene)
-  document.addEventListener('visibilitychange', reconcile)
-  motion.addEventListener('change', () => {
-    if (motion.matches && !explicitPlayback) { wantsPlayback = false; pause(); scene.classList.remove('is-film-ready') }
-  })
-  window.addEventListener('pagehide', () => { pause(); observer.disconnect(); document.removeEventListener('visibilitychange', reconcile) }, { once: true })
-}
-
 function initFlagshipFilm() {
-  const figure = document.querySelector('[data-flagship]')
-  if (!figure) return
-  const video = figure.querySelector('[data-flagship-video]')
-  const poster = figure.querySelector('.club-flagship__poster')
-  if (!video || !poster) return
-  const players = [...document.querySelectorAll('[data-flagship-play]')]
+  const hero = document.querySelector('.club-hero')
+  const layer = document.querySelector('[data-flagship-layer]')
+  const video = layer?.querySelector('[data-flagship-video]')
+  const close = layer?.querySelector('[data-flagship-close]')
+  if (!hero || !layer || !video) return
+  const triggers = [...document.querySelectorAll('[data-flagship-play]')]
+  const show = () => { layer.hidden = false; hero.classList.add('is-playing') }
+  const hide = () => { video.pause(); layer.hidden = true; hero.classList.remove('is-playing') }
   function start() {
-    figure.classList.add('is-playing')
+    show()
     const p = video.play()
-    if (p && p.catch) p.catch(() => { figure.classList.remove('is-playing'); video.controls = true })
+    if (p && p.catch) p.catch(() => {})
     if (window.innerWidth < 700 && video.requestFullscreen && !document.fullscreenElement) {
       video.requestFullscreen().catch(() => {})
     }
   }
-  players.forEach(button => button.addEventListener('click', start))
-  video.addEventListener('ended', () => { figure.classList.remove('is-playing'); poster.focus({ preventScroll: true }) })
-  // Pause the film if it scrolls out of view.
-  const observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting && !video.paused) video.pause()
-  }, { threshold: 0 })
-  observer.observe(figure)
+  triggers.forEach(button => button.addEventListener('click', start))
+  close?.addEventListener('click', () => { hide(); document.querySelector('.club-hero__play')?.focus({ preventScroll: true }) })
+  video.addEventListener('ended', hide)
+  // Inline playback pauses when the hero scrolls away.
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting && !video.paused && !document.fullscreenElement) video.pause()
+  }, { threshold: 0 }).observe(hero)
 }

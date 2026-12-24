@@ -400,3 +400,23 @@
 .brand-refresh .club-film-control--flagship { gap: 8px; background: rgba(200,102,63,.92); border-color: transparent; color: var(--white); }
 .brand-refresh .club-film-control--flagship:hover, .brand-refresh .club-film-control--flagship:focus-visible { background: #d4744b; color: var(--white); }
 @media (max-width: 760px) { .brand-refresh .club-photo-credit { flex-basis: 100%; text-align: left; } }
+
+/* Hero flagship film: Photo 01 stays the hero image; play opens the film over the hero. */
+.brand-refresh .club-hero__film-layer { position: absolute; z-index: 5; left: 0; right: 0; top: 88px; bottom: 0; display: flex; align-items: center; justify-content: center; background: #000; }
+.brand-refresh .club-hero__film-layer[hidden] { display: none; }
+.brand-refresh .club-hero__flagship-video { width: 100%; max-height: 100%; aspect-ratio: 16 / 9; background: #000; object-fit: contain; }
+.brand-refresh .club-hero.is-playing .club-hero__opening,
+.brand-refresh .club-hero.is-playing .club-hero__foot,
+.brand-refresh .club-hero.is-playing .club-hero__play { visibility: hidden; }
+.brand-refresh .club-hero__actions .club-hero__play { position: relative; z-index: 3; display: inline-flex; align-items: center; gap: 12px; padding: 8px 22px 8px 8px; border-radius: 999px; border: 1px solid rgba(255,253,248,.7); background: rgba(17,17,9,.42); color: var(--white); cursor: pointer; backdrop-filter: blur(8px); transition: background .3s, transform .3s var(--club-ease); }
+.brand-refresh .club-hero__play > span { position: relative; width: 54px; height: 54px; border-radius: 50%; background: var(--sunset, #c8663f); flex-shrink: 0; box-shadow: 0 0 0 0 rgba(200,102,63,.55); animation: club-play-pulse 2.4s ease-out infinite; }
+.brand-refresh .club-hero__play > span::after { content: ''; position: absolute; left: 55%; top: 50%; transform: translate(-50%, -50%); border-left: 16px solid var(--white); border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
+.brand-refresh .club-hero__play small { font: 600 11px/1.2 var(--accent, sans-serif); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
+.brand-refresh .club-hero__play:hover, .brand-refresh .club-hero__play:focus-visible { background: rgba(17,17,9,.7); transform: translateY(-2px); }
+@keyframes club-play-pulse { 0% { box-shadow: 0 0 0 0 rgba(200,102,63,.55); } 70%, 100% { box-shadow: 0 0 0 16px rgba(200,102,63,0); } }
+.brand-refresh .club-hero__close { position: absolute; z-index: 6; right: 20px; top: 20px; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,253,248,.7); background: rgba(17,17,9,.6); color: var(--white); font: 600 10px/1 var(--accent, sans-serif); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .brand-refresh .club-hero__play > span { animation: none; } }
+@media (max-width: 900px) {
+  .brand-refresh .club-hero__actions .club-hero__play { padding: 6px 18px 6px 6px; }
+  .brand-refresh .club-hero__play > span { width: 44px; height: 44px; }
+}
