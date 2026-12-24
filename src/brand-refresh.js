@@ -140,7 +140,7 @@ function initFlagshipFilm() {
     }
   }
   triggers.forEach(button => button.addEventListener('click', start))
-  close?.addEventListener('click', () => { hide(); document.querySelector('.club-hero__play')?.focus({ preventScroll: true }) })
+  close?.addEventListener('click', () => { hide(); document.querySelector('.club-hero__movie-window')?.focus({ preventScroll: true }) })
   video.addEventListener('ended', hide)
   // Inline playback pauses when the hero scrolls away.
   new IntersectionObserver(([entry]) => {

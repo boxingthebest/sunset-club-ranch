@@ -15,10 +15,21 @@ export function creatorHome({ picture, estateOverview, hopsWelcome }) {
           <p class="club-location"><span aria-hidden="true">✳</span> Indio, California · Your private five acres</p>
           <h1 id="club-title">Your people.<em>Your private<br /> resort.</em></h1>
           <p class="club-hero__intro">Ranch soul. Resort energy. Three homes, nine bedrooms, and five private acres. Pool days, court time, and ranch nights—entirely yours.</p>
-          <div class="club-hero__actions"><a class="button button--sunset" href="/book-direct.html#availability">Check availability ${arrow}</a><a class="club-inline-link" href="#story">Explore the estate ${arrow}</a><button class="club-hero__play" type="button" data-flagship-play aria-label="Watch the Sunset Club Ranch film, 1 minute 29 seconds, with sound"><span aria-hidden="true"></span><small>Watch the film · 1:29</small></button></div>
+          <div class="club-hero__actions"><a class="button button--sunset" href="/book-direct.html#availability">Check availability ${arrow}</a><a class="club-inline-link" href="#story">Explore the estate ${arrow}</a></div>
           <a class="club-scroll" href="#story"><span aria-hidden="true">↓</span> See your home for the weekend</a>
         </div>
-        <div class="club-hero__crew" id="ranch-crew">${hopsWelcome()}</div>
+        <aside class="club-hero__movie" aria-label="The Sunset Club Ranch flagship film">
+          <p class="club-hero__movie-eyebrow"><span class="club-hero__movie-dot" aria-hidden="true"></span> Flagship film · Sound on</p>
+          <p class="club-hero__movie-title"><span class="club-hero__movie-lead">The whole ranch. </span><em>89 seconds.</em></p>
+          <button class="club-hero__movie-window" type="button" data-flagship-play aria-label="Watch the Sunset Club Ranch film, 1 minute 29 seconds, with sound">
+            <img src="/media/video/sunset-club-ranch-flagship-poster.webp" alt="The lit entry and curved drive of Sunset Club Ranch at night, from the flagship film" width="1600" height="900" loading="eager" decoding="async" fetchpriority="high" />
+            <span class="club-hero__movie-play" aria-hidden="true"></span>
+            <span class="club-hero__movie-badge">▶ Watch the film · 1:29</span>
+          </button>
+          <img class="club-swoop club-swoop--lulu" src="/media/mascots/lulu-3d.webp" width="900" height="1200" alt="Lulu the Roadrunner" decoding="async" draggable="false" />
+          <img class="club-swoop club-swoop--scout" src="/media/mascots/scout-3d.webp" width="900" height="1200" alt="Scout the Owl, wings spread" decoding="async" draggable="false" />
+          <img class="club-swoop club-swoop--hops" src="/media/mascots/hops-bartender-20261209.webp" width="640" height="850" alt="Hops the Jackrabbit holding a cocktail shaker" decoding="async" draggable="false" />
+        </aside>
       </div>
       <div class="club-hero__foot club-container">
         <span class="club-photo-credit">Flagship film · 1:29 · Sound on</span>
@@ -31,6 +42,21 @@ export function creatorHome({ picture, estateOverview, hopsWelcome }) {
 
     <section class="club-ticker" aria-label="Estate highlights">
       <div class="club-ticker__track"><span>Pool days</span><b aria-hidden="true">✳</b><span>Ranch nights</span><b aria-hidden="true">✳</b><span>Five private acres</span><b aria-hidden="true">✳</b><span>Your people</span><b aria-hidden="true">✳</b><span>Zero shared spaces</span><b aria-hidden="true">✳</b></div>
+    </section>
+
+    <section class="club-welcome club-container" id="meet-hops" aria-labelledby="welcome-heading">
+      <div class="club-welcome__text">
+        <p class="eyebrow">Your welcome committee</p>
+        <h2 id="welcome-heading">Meet Hops, Lulu <em>&amp; Scout.</em></h2>
+        <ul class="club-welcome__crew" aria-label="Who greets you">
+          <li><strong>Hops</strong><span>Jackrabbit. Your ranch bartender.</span></li>
+          <li><strong>Lulu</strong><span>Roadrunner. First one to the pool.</span></li>
+          <li><strong>Scout</strong><span>Owl. Watches over ranch nights.</span></li>
+        </ul>
+        <p>Every guest at Sunset Club Ranch is greeted by the crew. Serve up a welcome and watch them toast your arrival.</p>
+        <a class="club-inline-link" href="/stay.html#outdoor-amenities">See every outdoor amenity ${arrow}</a>
+      </div>
+      <div class="club-hero__crew" id="ranch-crew">${hopsWelcome()}</div>
     </section>
 
     <section class="club-homes club-container" id="story" aria-labelledby="homes-heading">
