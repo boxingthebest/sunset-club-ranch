@@ -26,8 +26,8 @@ export function creatorHome({ picture, estateOverview, hopsWelcome }) {
             <span class="club-hero__movie-play" aria-hidden="true"></span>
             <span class="club-hero__movie-badge">▶ Watch the film · 1:29</span>
           </button>
-          <img class="club-swoop club-swoop--lulu" src="/media/mascots/lulu-3d.webp" width="900" height="1200" alt="Lulu the Roadrunner" decoding="async" draggable="false" />
-          <img class="club-swoop club-swoop--scout" src="/media/mascots/scout-3d.webp" width="900" height="1200" alt="Scout the Owl, wings spread" decoding="async" draggable="false" />
+          <img class="club-swoop club-swoop--lulu" src="/media/mascots/lulu-resort-host.webp" width="763" height="900" alt="Lulu the Roadrunner, the resort poolside host, in a turquoise hibiscus cover-up and coral sunglasses" decoding="async" draggable="false" />
+          <img class="club-swoop club-swoop--scout" src="/media/mascots/scout-resort-host.webp" width="685" height="900" alt="Scout the Owl, the resort poolside concierge, in a turquoise palm shirt with a straw hat and flamingo float" decoding="async" draggable="false" />
           <img class="club-swoop club-swoop--hops" src="/media/mascots/hops-bartender-20261209.webp" width="640" height="850" alt="Hops the Jackrabbit holding a cocktail shaker" decoding="async" draggable="false" />
         </aside>
       </div>
@@ -50,8 +50,8 @@ export function creatorHome({ picture, estateOverview, hopsWelcome }) {
         <h2 id="welcome-heading">Meet Hops, Lulu <em>&amp; Scout.</em></h2>
         <ul class="club-welcome__crew" aria-label="Who greets you">
           <li><strong>Hops</strong><span>Jackrabbit. Your ranch bartender.</span></li>
-          <li><strong>Lulu</strong><span>Roadrunner. First one to the pool.</span></li>
-          <li><strong>Scout</strong><span>Owl. Watches over ranch nights.</span></li>
+          <li><strong>Lulu</strong><span>Roadrunner. Poolside host. First one in the water.</span></li>
+          <li><strong>Scout</strong><span>Owl. Poolside concierge. Towels, floats and cold drinks.</span></li>
         </ul>
         <p>Every guest at Sunset Club Ranch is greeted by the crew. Serve up a welcome and watch them toast your arrival.</p>
         <a class="club-inline-link" href="/stay.html#outdoor-amenities">See every outdoor amenity ${arrow}</a>
